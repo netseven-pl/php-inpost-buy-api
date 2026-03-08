@@ -1,0 +1,51 @@
+{
+    "name": "netseven-pl/php-inpost-buy-api",
+    "description": "Welcome to the InPost Buy API documentation. This API serves as a powerful intermediary between merchants and InPost Buy shopping platform, enabling seamless integration and management of e-commerce operations.  API is specifically designed to be used by integration platforms, which are next used by sellers. Within API you will be able to create Offer and publish it on InPost Buy Platform.  ## Authentication Access to API operations is restricted only for known integrators. For gathering access token please refer to agreement policy manager.  ## Language support API by default provides messages and content in English (`en`) language. You can manipulate this behavior by providing `Accept-Language` HTTP Header.  For incoming data which are lang-specific there are mostly defined separate lang-related fields, which needs to be used for pass valid request.  ## Key features ### Category Management * List all available Categories within platform. * Retrieve detailed information about specific Category and its Attributes.  ### Offer Management * Create (match) product Offers to showcase within platform. * Update existing Offers to reflect changes in pricing or stock availability. * Close or reopen Offers that are no longer available or relevant.  ### Order Management * List all Orders received through platform. * Retrieve detailed information about individual Order. * Pass invoices or shipments information to Order.  ## References Please also read our Integration Guidelines which is separate document, it describes common scenarios using this API.  ## Versioning and maintenance policy Each API operation (endpoint) is versioned with specific `/v<version>` path prefix, for e.g.: `/v1/categories`, which increases only on breaking changes.  To familiarize yourself with the maintenance policy and details of the versioning rules, go to the API Portal, Versioning and Maintenance section.",
+    "keywords": [
+        "openapitools",
+        "openapi-generator",
+        "openapi",
+        "php",
+        "sdk",
+        "rest",
+        "api"
+    ],
+    "homepage": "https://openapi-generator.tech",
+    "license": "unlicense",
+    "authors": [
+        {
+            "name": "OpenAPI-Generator contributors",
+            "homepage": "https://openapi-generator.tech"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.4.5",
+        "guzzlehttp/psr7": "^2.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.5",
+        "overtrue/phplint": "^9.0",
+        "phpunit/phpunit": "^9.0",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "NetSeven\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NetSeven\\Test\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@phplint"
+        ],
+        "phplint": "phplint"
+    }
+}

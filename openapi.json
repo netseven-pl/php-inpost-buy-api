@@ -1,0 +1,6012 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "InPost Buy API",
+    "version": "1.4.0",
+    "license": {
+      "name": "Commercial License",
+      "url": "https://inpsa-api-portal.inpost-group.com"
+    },
+    "contact": {
+      "name": "InPost Buy Integration Team",
+      "url": "https://inpsa-api-portal.inpost-group.com",
+      "email": "apiportal@inpost.pl"
+    },
+    "description": "Welcome to the InPost Buy API documentation.\nThis API serves as a powerful intermediary between merchants and InPost Buy shopping\nplatform, enabling seamless integration and management of e-commerce operations.\n\nAPI is specifically designed to be used by integration platforms, which are next used\nby sellers. Within API you will be able to create Offer and publish it on InPost Buy\nPlatform.\n\n## Authentication\nAccess to API operations is restricted only for known integrators. For gathering\naccess token please refer to agreement policy manager.\n\n## Language support\nAPI by default provides messages and content in English (`en`) language.\nYou can manipulate this behavior by providing `Accept-Language` HTTP Header.\n\nFor incoming data which are lang-specific there are mostly defined separate\nlang-related fields, which needs to be used for pass valid request.\n\n## Key features\n### Category Management\n* List all available Categories within platform.\n* Retrieve detailed information about specific Category and its Attributes.\n\n### Offer Management\n* Create (match) product Offers to showcase within platform.\n* Update existing Offers to reflect changes in pricing or stock availability.\n* Close or reopen Offers that are no longer available or relevant.\n\n### Order Management\n* List all Orders received through platform.\n* Retrieve detailed information about individual Order.\n* Pass invoices or shipments information to Order.\n\n## References\nPlease also read our Integration Guidelines which is separate document, it\ndescribes common scenarios using this API.\n\n## Versioning and maintenance policy\nEach API operation (endpoint) is versioned with specific `/v<version>` path prefix,\nfor e.g.: `/v1/categories`, which increases only on breaking changes.\n\nTo familiarize yourself with the maintenance policy and details of the versioning rules, go to the API Portal,\nVersioning and Maintenance section."
+  },
+  "servers": [
+    {
+      "description": "InPost Buy Stage environment For Integrators.",
+      "url": "https://stage-api.inpost-group.com/inpsa",
+      "x-internal": false
+    }
+  ],
+  "tags": [
+    {
+      "name": "Organizations",
+      "description": "Organization management endpoints."
+    },
+    {
+      "name": "Categories",
+      "description": "Category tree, into which Offer must be placed."
+    },
+    {
+      "name": "Offers",
+      "description": "Offer management on platform."
+    },
+    {
+      "name": "Offer Attachments",
+      "description": "Offer Attachments management."
+    },
+    {
+      "name": "Orders",
+      "description": "Order management on platform."
+    },
+    {
+      "name": "Planned Not Implemented",
+      "description": "Endpoints defined in specification but not implemented yet."
+    }
+  ],
+  "paths": {
+    "/v1/organizations": {
+      "get": {
+        "summary": "Browse Organizations",
+        "operationId": "getOrganizationsV1",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Returns active organizations available for integration.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Organization"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/categories": {
+      "get": {
+        "summary": "Browse Category tree",
+        "operationId": "getCategoriesV1",
+        "tags": [
+          "Categories"
+        ],
+        "description": "Allows browsing the category tree with specified depth level.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/categoryIdQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/depthQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Categories"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/categories/{categoryId}": {
+      "get": {
+        "summary": "Get Category details",
+        "operationId": "getCategoriesByIdV1",
+        "tags": [
+          "Categories"
+        ],
+        "description": "Returns all details for specified Category.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/categoryIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/depthQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CategoryDetailed"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/categories/{categoryId}/attributes": {
+      "get": {
+        "summary": "Get Category Attributes",
+        "operationId": "getCategoriesAttributesByCategoryIdV1",
+        "tags": [
+          "Categories"
+        ],
+        "description": "Returns all Attributes (required and optional) for specified Category.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/categoryIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AttributeDefinitionsList"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers": {
+      "get": {
+        "summary": "Lists Offers",
+        "operationId": "getOffersV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Lists current Offers.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerStatusQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerSort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OffersList"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create new Offer",
+        "operationId": "postOffersV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Creates new Offer with provided proposals of Offer and Product.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "description": "Offer definition.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferProposal"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/OfferCreated"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/batch": {
+      "post": {
+        "operationId": "postBatchOffersV1",
+        "tags": [
+          "Offers"
+        ],
+        "summary": "Batch Offer creation",
+        "description": "Create new offers in batch.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "description": "Batch offers definition.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchOffersProposal"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/BatchOffersCreated"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/prices": {
+      "patch": {
+        "summary": "Batch Update Offer Price",
+        "operationId": "patchUpdateOfferPricesBatchV1",
+        "tags": [
+          "Planned Not Implemented"
+        ],
+        "description": "Updates price for multiple Offers in a single request.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "description": "List of price updates. Each item contains offerId and price payload.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OfferPricePatchItem"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OfferCommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/stocks": {
+      "patch": {
+        "summary": "Batch Update Offer Stock",
+        "operationId": "patchUpdateOfferStocksBatchV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Updates stock for multiple Offers in a single request.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "description": "List of stock updates. Each item contains offerId and stock payload.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OfferStockPatchItem"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OfferCommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/{offerId}": {
+      "get": {
+        "summary": "Get Offer details",
+        "operationId": "getOffersByIdV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Returns Offer details.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OfferDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Partially update Offer",
+        "operationId": "patchOffersByIdV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Partially updates Offer.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "description": "Filled Offer Proposal object with new values.",
+          "required": true,
+          "content": {
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OfferDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/{offerId}/close": {
+      "post": {
+        "summary": "Close Offer",
+        "operationId": "postOffersCloseByOfferIdV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Closes Offer, changes Offer state to CLOSED.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          }
+        ],
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContent"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/{offerId}/reopen": {
+      "post": {
+        "summary": "Reopen Offer",
+        "operationId": "postOffersReopenByOfferIdV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Reopens Offer, changes Offer state.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          }
+        ],
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContent"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/{offerId}/attachments": {
+      "get": {
+        "summary": "Get Offer Attachments",
+        "operationId": "getOffersAttachmentsByOfferIdV1",
+        "tags": [
+          "Offer Attachments"
+        ],
+        "description": "Allows to browse Attachments for specified Offer.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Attachments"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Attachment for Offer",
+        "operationId": "postOffersAttachmentsByOfferIdV1",
+        "tags": [
+          "Offer Attachments"
+        ],
+        "description": "Allows to create new Attachments.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/attachmentType"
+          }
+        ],
+        "requestBody": {
+          "description": "Attachment to be attached to Offer.",
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FilePayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/{offerId}/attachments/{attachmentId}": {
+      "get": {
+        "summary": "Download Offer Attachment",
+        "operationId": "getOffersAttachmentsByOfferIdAndAttachmentIdV1",
+        "tags": [
+          "Offer Attachments"
+        ],
+        "description": "Downloading of the Attachment.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/attachmentIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AttachmentFile"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Offer Attachment",
+        "operationId": "deleteOffersAttachmentsByOfferIdAndAttachmentIdV1",
+        "tags": [
+          "Offer Attachments"
+        ],
+        "description": "Allows to delete Attachment.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/attachmentIdPathParam"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "OK, Attachment is marked as deleted.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/commands/{commandId}": {
+      "get": {
+        "summary": "Offers Command Status",
+        "operationId": "getOffersCommandsByIdV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Allows to check Offer Command status and its details.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/commandIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/events": {
+      "get": {
+        "summary": "Lists Offers Events",
+        "operationId": "getOffersEventsV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Lists Offers Events for specific context. Events are sorted from newest.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/untilIdQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offerEventType"
+          },
+          {
+            "$ref": "#/components/parameters/offerEventsLimit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OffersEvents"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/offers/hint": {
+      "get": {
+        "summary": "Hint product info, gpsr info and category",
+        "operationId": "getOffersHintV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Allows to map product.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/ean"
+          },
+          {
+            "$ref": "#/components/parameters/mpn"
+          },
+          {
+            "$ref": "#/components/parameters/name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ProductHints"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/offers/deposit-types": {
+      "get": {
+        "summary": "List Deposit Types",
+        "operationId": "getOffersDepositTypesV1",
+        "tags": [
+          "Offers"
+        ],
+        "description": "Lists all Deposit Types.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OffersDepositTypes"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders": {
+      "get": {
+        "summary": "Lists Orders",
+        "operationId": "getOrdersV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Lists Orders for specific context.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderStatusQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/paymentStatusQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderSortQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Orders"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}": {
+      "get": {
+        "summary": "Get Order details",
+        "operationId": "getOrdersByIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve comprehensive details about an Order, including purchased Offers,\ncustomer data, Order status, payment information, shipping and billing details.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OrderDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/accept": {
+      "post": {
+        "summary": "Accept Order",
+        "operationId": "postOrdersAcceptByIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Marks Order as Accepted - seller accepts to handle this Order.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          }
+        ],
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContent"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/refuse": {
+      "post": {
+        "summary": "Refuse Order",
+        "operationId": "postOrdersRefuseByIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Refuse and marks Order as refused, so it won't be processed by seller.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          }
+        ],
+        "responses": {
+          "202": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContent"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/commands/{commandId}": {
+      "get": {
+        "summary": "Orders Command Status",
+        "operationId": "getOrdersCommandsByIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Allows to check Order Command status and its details.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/commandIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CommandDetails"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/events": {
+      "get": {
+        "summary": "Lists Orders Events",
+        "operationId": "getOrdersEventsV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Lists Orders Events. Events are sorted from newest.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/untilIdQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderEventTypeQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderEventsLimitQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OrdersEvents"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/orders/delivery-methods": {
+      "get": {
+        "summary": "List Delivery Methods",
+        "operationId": "getOrdersDeliveryMethodsV1",
+        "deprecated": true,
+        "tags": [
+          "Orders"
+        ],
+        "description": "Lists all Delivery Methods. Deprecated - it is suggested to use newer version of this endpoint.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OrdersDeliveryMethods"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v2/orders/delivery-methods": {
+      "get": {
+        "summary": "List Delivery Methods",
+        "operationId": "getOrdersDeliveryMethodsV2",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Lists all Delivery Methods.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OrdersDeliveryMethodsV2"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/returns": {
+      "get": {
+        "summary": "Get all returns for organization",
+        "operationId": "getReturnsForOrganizationV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve all returns for the organization.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/returnStatusQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ReturnListResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/returns/{returnId}": {
+      "get": {
+        "summary": "Get single return details",
+        "operationId": "getReturnByIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve detailed information about a specific return.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/returnIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ReturnResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/returns/{returnId}/accept": {
+      "post": {
+        "summary": "Accept Return",
+        "operationId": "acceptReturnV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Marks Return as Accepted - organization accepts the return request.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/returnIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SuccessfulUpdateResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContent"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/returns/{returnId}/reject": {
+      "post": {
+        "summary": "Reject Return",
+        "operationId": "rejectReturnV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Marks Return as Rejected - organization rejects the return request.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/returnIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SuccessfulUpdateResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableContent"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/returns": {
+      "get": {
+        "summary": "Get returns for specific order",
+        "operationId": "getReturnsByOrderIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve all returns associated with a specific order.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/returnStatusQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ReturnListResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/refund": {
+      "post": {
+        "summary": "Refund Order payment",
+        "operationId": "postOrdersRefundByOrderIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Refund Order payment.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "description": "Amount which needs to be refunded. If request body is not provided then the whole Order is refunded.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RefundResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/claims": {
+      "get": {
+        "summary": "Get list of organization claims",
+        "operationId": "getClaimsForOrganizationV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve a list of claims for a specific organization with optional filtering parameters.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/customerEmailQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/customerPhoneQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/resolutionQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/statesQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/submissionDateFromQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/submissionDateToQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/limitQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/offsetQueryParam"
+          },
+          {
+            "$ref": "#/components/parameters/claimSortByQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ClaimListResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}": {
+      "get": {
+        "summary": "Get single claim details",
+        "operationId": "getClaimByIdV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve detailed information about a specific claim using its unique identifier.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/claimIdPathParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ClaimResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/reject": {
+      "post": {
+        "summary": "Reject claim",
+        "operationId": "rejectClaimV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Reject a claim after evaluation. This operation marks the claim as rejected and can only be performed once per claim.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/claimIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolutionDescription"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SuccessfulUpdateResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/partial-refund": {
+      "post": {
+        "summary": "Resolve claim with partial refund",
+        "operationId": "partialRefundClaimV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Resolve a claim with a partial refund. This operation processes a partial refund for the claim\nand can only be performed once per claim.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/claimIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolutionDescription"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SuccessfulUpdateResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/refund": {
+      "post": {
+        "summary": "Resolve claim with full refund",
+        "operationId": "refundClaimV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Resolve a claim with a full refund. This operation processes a complete refund for the claim\nand can only be performed once per claim.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "$ref": "#/components/parameters/organizationIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/orderIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/claimIdPathParam"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolutionDescription"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SuccessfulUpdateResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v1/orders/claim-types": {
+      "get": {
+        "summary": "Get claim types dictionary",
+        "operationId": "getOrdersClaimTypesDictionaryV1",
+        "tags": [
+          "Orders"
+        ],
+        "description": "Retrieve a list of available claim types with localized descriptions.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ClaimTypesResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Token based authentication and authorization, which allows to call API operations.\nIt also contains merchant data in which context operation is called.\nA bearer token in the format of a JWS to the specifications included in RFC8725."
+      }
+    },
+    "parameters": {
+      "Accept-Language": {
+        "name": "Accept-Language",
+        "in": "header",
+        "description": "A two-letter code of the user's preferred language compliant with ISO 639.",
+        "required": false,
+        "example": "en",
+        "schema": {
+          "type": "string",
+          "nullable": true,
+          "enum": [
+            "pl",
+            "en",
+            null
+          ]
+        }
+      },
+      "categoryIdQueryParam": {
+        "name": "categoryId",
+        "description": "Category ID identifier as query param.",
+        "in": "query",
+        "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "depthQueryParam": {
+        "name": "depth",
+        "description": "Subtree nodes depth, how many descendants levels will be returned.",
+        "in": "query",
+        "example": 1,
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "default": 1,
+          "maximum": 10
+        }
+      },
+      "categoryIdPathParam": {
+        "name": "categoryId",
+        "description": "Category ID identifier as path param.",
+        "in": "path",
+        "required": true,
+        "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "organizationIdPathParam": {
+        "name": "organizationId",
+        "description": "Organization (shop/brand, org level 2) identifier, which defines context on platform.",
+        "in": "path",
+        "required": true,
+        "example": "0cd818aa-bd74-4094-bc91-14c520cfed62",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "offerStatusQueryParam": {
+        "name": "offerStatus",
+        "in": "query",
+        "description": "Offer Status as query param.",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OfferStatus"
+          }
+        }
+      },
+      "limitQueryParam": {
+        "name": "limit",
+        "in": "query",
+        "description": "Maximal size of the page.",
+        "required": false,
+        "example": 10,
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "maximum": 30,
+          "default": 10
+        }
+      },
+      "offsetQueryParam": {
+        "name": "offset",
+        "in": "query",
+        "description": "Numeric offset of the first element provided.",
+        "required": false,
+        "example": 10,
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "default": 0
+        }
+      },
+      "offerSort": {
+        "name": "sort",
+        "in": "query",
+        "description": "The results' sorting Offer. No prefix in the value means ascending order.\nA '-' prefix means descending order. If not provided, results will typically be\nsorted by creation time in descending order by default.",
+        "example": [
+          "-updatedAt"
+        ],
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OfferSort"
+          }
+        }
+      },
+      "offerIdPathParam": {
+        "name": "offerId",
+        "description": "Identifier of Offer object.",
+        "in": "path",
+        "example": "4dc669aa-6de6-46ab-8d72-c3fe2a0f0710",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+        }
+      },
+      "attachmentType": {
+        "name": "attachmentType",
+        "in": "query",
+        "description": "Attachment Type as query param.",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/AttachmentType"
+        }
+      },
+      "attachmentIdPathParam": {
+        "name": "attachmentId",
+        "description": "Attachment identifier.",
+        "in": "path",
+        "example": "4dc669aa-6de6-46ab-8d72-c3fe2a0f0710",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+        }
+      },
+      "commandIdPathParam": {
+        "name": "commandId",
+        "description": "Identifier of Command object.",
+        "in": "path",
+        "example": "fee2efad-cc6b-4644-bec2-b73d46db44a5",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "untilIdQueryParam": {
+        "name": "untilId",
+        "in": "query",
+        "description": "Use this parameter to fetch events occurring before a specific event ID.\nEvents with the specified ID or newer are excluded from the response.",
+        "example": "4dc669aa-6de6-46ab-8d72-c3fe2a0f0711",
+        "schema": {
+          "type": "string",
+          "format": "uuid",
+          "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e54"
+        }
+      },
+      "offerEventType": {
+        "name": "eventType",
+        "in": "query",
+        "description": "Offer Event Type as query param.",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OfferEventType"
+          }
+        }
+      },
+      "offerEventsLimit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Maximal size of the Offer Events list.",
+        "example": 10,
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 100
+        }
+      },
+      "ean": {
+        "name": "ean",
+        "in": "query",
+        "description": "EAN number of the product you are looking for.",
+        "example": "8720955282284",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "mpn": {
+        "name": "mpn",
+        "in": "query",
+        "description": "The manufacturer's product number of the item you are looking for.",
+        "example": "107001",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "name": {
+        "name": "name",
+        "in": "query",
+        "description": "Name of the product you are looking for.",
+        "example": "Souza! Opaska liliowa Star",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "orderStatusQueryParam": {
+        "name": "orderStatus",
+        "in": "query",
+        "description": "Order Status as query param.",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OrderStatus"
+          }
+        }
+      },
+      "paymentStatusQueryParam": {
+        "name": "paymentStatus",
+        "in": "query",
+        "description": "Order Payment Status as a query param. If the parameter is not provided, the default value will be PAID.\nTo retrieve all orders, both PAID and NOT_PAID parameters should be specified.",
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OrderPaymentStatus"
+          }
+        }
+      },
+      "orderSortQueryParam": {
+        "name": "sort",
+        "in": "query",
+        "description": "The results' sorting Order. No prefix in the value means ascending order.\nA '-' prefix means descending order. If not provided, results will typically be\nsorted by creation time in descending order by default.",
+        "required": false,
+        "example": [
+          "-updatedAt"
+        ],
+        "schema": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/components/schemas/OrderSort"
+          }
+        }
+      },
+      "orderIdPathParam": {
+        "name": "orderId",
+        "description": "Identifier of Order object.",
+        "in": "path",
+        "example": "example-d8ec11ce",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "example": "example-d8ec11ce"
+        }
+      },
+      "orderEventTypeQueryParam": {
+        "name": "eventType",
+        "in": "query",
+        "description": "Order Event Type as query param.",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OrderEventType"
+          }
+        }
+      },
+      "orderEventsLimitQueryParam": {
+        "name": "limit",
+        "in": "query",
+        "description": "Maximal size of the Order Events list.",
+        "example": 10,
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 100
+        }
+      },
+      "returnStatusQueryParam": {
+        "name": "status",
+        "in": "query",
+        "description": "Filter returns by status. Multiple values allowed.",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReturnStatus"
+          }
+        },
+        "style": "form",
+        "explode": false,
+        "example": [
+          "ACCEPTED",
+          "REJECTED"
+        ]
+      },
+      "returnIdPathParam": {
+        "name": "returnId",
+        "description": "Unique identifier of the return.",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/UuidIdentifier"
+        }
+      },
+      "customerEmailQueryParam": {
+        "name": "customerEmail",
+        "in": "query",
+        "description": "Customer email for filtering.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "customerPhoneQueryParam": {
+        "name": "customerPhoneNumber",
+        "in": "query",
+        "description": "Customer phone number for filtering.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "resolutionQueryParam": {
+        "name": "resolution",
+        "in": "query",
+        "description": "List of complaint resolution to filter. Multiple values allowed.",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ResolutionQuery"
+          }
+        }
+      },
+      "statesQueryParam": {
+        "name": "states",
+        "in": "query",
+        "description": "List of complaint states to filter. Multiple values allowed.",
+        "style": "form",
+        "explode": false,
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/RequestedClaimState"
+          }
+        }
+      },
+      "submissionDateFromQueryParam": {
+        "name": "submissionDateFrom",
+        "in": "query",
+        "description": "Start date for the complaint filing date filter.",
+        "schema": {
+          "$ref": "#/components/schemas/GenericDateTime"
+        }
+      },
+      "submissionDateToQueryParam": {
+        "name": "submissionDateTo",
+        "in": "query",
+        "description": "End date for the complaint submission date filter.",
+        "schema": {
+          "$ref": "#/components/schemas/GenericDateTime"
+        }
+      },
+      "claimSortByQueryParam": {
+        "name": "sort",
+        "in": "query",
+        "description": "Field to sort by. Default is submission_date. Available options:\nexpires_at,\n-expires_at,\nstate,\n-state,\nsubmission_date,\n-submission_date.",
+        "example": [
+          "submission_date"
+        ],
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ClaimSort"
+          }
+        }
+      },
+      "claimIdPathParam": {
+        "name": "claimId",
+        "description": "Unique identifier of the Claim.",
+        "in": "path",
+        "required": true,
+        "example": "123e4567-e89b-12d3-a456-426614174000",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "headers": {
+      "X-RateLimit-Limit": {
+        "description": "The maximum number of requests you're permitted to make per window limit.",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "X-RateLimit-Remaining": {
+        "description": "The number of requests remaining in the current rate limit window.",
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "X-RateLimit-Reset": {
+        "description": "The time at which the current rate limit window resets in UTC epoch seconds.",
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "Retry-After": {
+        "description": "Indicates how long the user agent should wait before making a follow-up request.",
+        "schema": {
+          "type": "string"
+        },
+        "examples": {
+          "http-date": {
+            "description": "Retry after example as fixed date.",
+            "value": "Wed, 21 Oct 2022 07:28:00 GMT"
+          },
+          "delay-seconds": {
+            "description": "Retry after seconds passed from now.",
+            "value": "120"
+          }
+        }
+      }
+    },
+    "schemas": {
+      "OrganizationParent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "Organization": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/OrganizationParent"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "logoUrl": {
+            "type": "string"
+          },
+          "operationalRegion": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "description": "Model representing details of an error, including the field and the issue.",
+        "properties": {
+          "field": {
+            "type": "string",
+            "example": "#/username",
+            "description": "The field that the error pertains to."
+          },
+          "detail": {
+            "type": "string",
+            "example": "Missing required field",
+            "description": "A description of the issue with the field."
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Model representing an error response containing a code, message and/or more details.",
+        "required": [
+          "errorCode"
+        ],
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "example": "RESOURCE_NOT_FOUND",
+            "description": "The error code."
+          },
+          "errorMessage": {
+            "type": "string",
+            "example": "The requested resource was not found.",
+            "description": "A message describing the error."
+          },
+          "details": {
+            "type": "array",
+            "description": "Details about the error.",
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            }
+          }
+        }
+      },
+      "UuidIdentifier": {
+        "type": "string",
+        "format": "uuid",
+        "description": "UUID identifier of resource.",
+        "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+      },
+      "CategoryLeaf": {
+        "type": "boolean",
+        "description": "Describes whether this element is leaf (last element in category tree, which doesn't contain any children)."
+      },
+      "CategoryName": {
+        "type": "string",
+        "description": "Category name translated for requested locale (Accept-Language).",
+        "example": "Health",
+        "maxLength": 100
+      },
+      "CategoryDoesNotRequireGpsrInfo": {
+        "type": "boolean",
+        "description": "Describes whether the GPSR is required for a category."
+      },
+      "CategoryDescription": {
+        "type": "string",
+        "maxLength": 1024,
+        "description": "An Category Description translated for requested locale (Accept-Language).",
+        "example": "Health products and all products related to healthy life."
+      },
+      "Category": {
+        "type": "object",
+        "description": "Simple representation of Category into which Offer must be assigned to.\nProjects as simple item in Category Tree which contains only minimal data like\nname of category, its eventual children and is it leaf or not.\n\nFor more detailed objects see usages of `CategoryDetailed` schema.",
+        "required": [
+          "id",
+          "leaf",
+          "name",
+          "doesNotRequireGpsrInfo"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "leaf": {
+            "$ref": "#/components/schemas/CategoryLeaf"
+          },
+          "name": {
+            "$ref": "#/components/schemas/CategoryName"
+          },
+          "doesNotRequireGpsrInfo": {
+            "$ref": "#/components/schemas/CategoryDoesNotRequireGpsrInfo"
+          },
+          "description": {
+            "$ref": "#/components/schemas/CategoryDescription"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        }
+      },
+      "MapEntry": {
+        "type": "object",
+        "description": "Map entry with string-key and string-value.",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "CategoryRelationType": {
+        "type": "string",
+        "description": "Category type relation - one category with other category.\n* `MAIN_PARENT`           Should occur only once in relations collection.\n\nPossible future values:\n* `ALT_PARENT`            Parent Cross-category, may be used multiple times.\n* `SIMILAR`               Similar category.\n* `SIBLING`\n* `SUGGESTED`             Suggested category to be used, in case first chose\n                          is deprecated or generally not recommended to be used.\n* `CHILD`",
+        "enum": [
+          "MAIN_PARENT"
+        ]
+      },
+      "CategoryRelationTuple": {
+        "type": "object",
+        "description": "Describes relation between this Category and other Category.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "relation": {
+            "$ref": "#/components/schemas/CategoryRelationType"
+          }
+        }
+      },
+      "CategoryDetailed": {
+        "type": "object",
+        "description": "Detailed representation of Category into which Offer must be assigned to.\nComparing to simple object (`Category` schema) it contains additionally relations\ndetails and meta-information about Category.\n\nFor less detailed objects see usages of `Category` schema.",
+        "required": [
+          "id",
+          "leaf",
+          "name",
+          "description",
+          "doesNotRequireGpsrInfo"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "leaf": {
+            "$ref": "#/components/schemas/CategoryLeaf"
+          },
+          "name": {
+            "$ref": "#/components/schemas/CategoryName"
+          },
+          "doesNotRequireGpsrInfo": {
+            "$ref": "#/components/schemas/CategoryDoesNotRequireGpsrInfo"
+          },
+          "description": {
+            "$ref": "#/components/schemas/CategoryDescription"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/MapEntry"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryRelationTuple"
+            }
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryDetailed"
+            }
+          }
+        }
+      },
+      "AttributeType": {
+        "type": "string",
+        "description": "What kind of Attribute this is and what kind of value type is expected to be\n  sent by consumer to fill specific Attribute:\n  * `TEXT_VALUE`      Open, one like text value that might be provided by consumer.\n  * `LONG_TEXT_VALUE` Long text value, multiline to be provided by seller eg. Guarantee policy of product.\n  * `DICTIONARY`      Value which should/must be provided from delivered `allowedValues` set.\n                      Policy of choices (none, one, multiple) can be adjusted with `expectedValue`.\n  * `NUMERIC`         Numeric value, eg. weight of product in [kg]s: 10. No floating.\n  * `NUMERIC_FLOAT`   Floating numeric value, eg. weight of product in [kg]s: 10,23.\n  * `DATE`            Date value without time, eg. date when book was published.\n  * `URL`             URL to some resource, eg. url to product manual.",
+        "enum": [
+          "TEXT_VALUE",
+          "LONG_TEXT_VALUE",
+          "DICTIONARY",
+          "NUMERIC",
+          "NUMERIC_FLOAT",
+          "DATE",
+          "URL"
+        ]
+      },
+      "Lang": {
+        "type": "string",
+        "description": "Language code of mix ISO 639 and ISO 3166. It's also possible in some circumstances\nthat Country is marked as wildcard if its value doesn't matter, eg.: `en_*` or just `en`.\n\nIt's also possible to pass `null`, if sent data are general/universal: language and country\ndoesn't matter (e.g. Producer name, which is might be same for all languages).",
+        "example": "pl_PL",
+        "minLength": 2,
+        "maxLength": 5,
+        "pattern": "^[a-z]{2}(_(\\*|[A-Z]{2}))?$"
+      },
+      "AttributeExpectedValueType": {
+        "type": "string",
+        "description": "Value which is expected to be sent by consumer to fill specific Attribute:\n* `NULL_OR_ONE`       Null (no value) or one value is expected.\n                      Treat as `required: false, nullable: true` / optional.\n* `ONE`               One value is expected.\n                      Treat as `required: true, nullable: false` / required.\n* `AT_LEAST_ONE`      At least one value is expected.\n                      Treat as `required: true, nullable: false`.\n* `ANY` (default)     Null, one or multiple values are expected here. Full freedom.\n                      This is similar to `NULL_OR_ONE`, but accepts also multiple values.",
+        "enum": [
+          "NULL_OR_ONE",
+          "ONE",
+          "AT_LEAST_ONE",
+          "ANY"
+        ]
+      },
+      "AttributeName": {
+        "type": "string",
+        "description": "Attribute name translated for requested locale (Accept-Language).",
+        "example": "Size",
+        "maxLength": 100
+      },
+      "AttributeDescription": {
+        "type": "string",
+        "description": "An Attribute Definition Description translated for requested locale (Accept-Language).",
+        "example": "Please provide one of defined options from dictionary.",
+        "maxLength": 512
+      },
+      "AttributeDictionaryName": {
+        "type": "string",
+        "description": "Attribute Dictionary name translated for requested locale (Accept-Language).",
+        "example": "Possible sizes for T-Shirts",
+        "maxLength": 100
+      },
+      "AttributeDictionaryOption": {
+        "type": "object",
+        "description": "One option in Dictionary, which is applicable for specified lang or any (`null`, `*`).",
+        "required": [
+          "id",
+          "value",
+          "active"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "lang": {
+            "$ref": "#/components/schemas/Lang"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AttributeDictionary": {
+        "type": "object",
+        "description": "Dictionary which is related for specific Attribute.",
+        "required": [
+          "id",
+          "name",
+          "options"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "name": {
+            "$ref": "#/components/schemas/AttributeDictionaryName"
+          },
+          "options": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/AttributeDictionaryOption"
+            }
+          }
+        }
+      },
+      "AttributeDefinition": {
+        "type": "object",
+        "description": "Attribute definition which describes attribute which may/must be defined for specific product\nplaced in that Category.\nMostly `type` field describes type of value which is expected.\nIf Attribute is dictionary-based then `dictionary` must be followed with allowed values.\n`expectedValue` field describes how many values are expected to be sent by consumer.\"",
+        "required": [
+          "id",
+          "type",
+          "expectedValue",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AttributeType"
+          },
+          "lang": {
+            "$ref": "#/components/schemas/Lang"
+          },
+          "expectedValue": {
+            "$ref": "#/components/schemas/AttributeExpectedValueType"
+          },
+          "name": {
+            "$ref": "#/components/schemas/AttributeName"
+          },
+          "description": {
+            "$ref": "#/components/schemas/AttributeDescription"
+          },
+          "dictionary": {
+            "$ref": "#/components/schemas/AttributeDictionary"
+          }
+        }
+      },
+      "OfferStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "REJECTED",
+          "PUBLISHED",
+          "CLOSED",
+          "SOLDOUT"
+        ]
+      },
+      "OfferSort": {
+        "type": "string",
+        "enum": [
+          "status",
+          "-status",
+          "updatedAt",
+          "-updatedAt",
+          "createdAt",
+          "-createdAt"
+        ],
+        "example": "-updatedAt"
+      },
+      "Page": {
+        "type": "object",
+        "description": "Page representation for pagination purpose.",
+        "additionalProperties": false,
+        "required": [
+          "limit",
+          "offset",
+          "total"
+        ],
+        "properties": {
+          "limit": {
+            "description": "Maximum number of elements per page.",
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "example": 10
+          },
+          "offset": {
+            "description": "Offset of the first element.",
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "default": 0,
+            "example": 0
+          },
+          "total": {
+            "description": "Total number of elements.",
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "default": 0,
+            "example": 100
+          }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "description": "A validation error object.",
+        "required": [
+          "validationCode"
+        ],
+        "properties": {
+          "validationCode": {
+            "type": "string",
+            "example": "ERROR_CODE",
+            "description": "A validation code."
+          },
+          "validationMessage": {
+            "type": "string",
+            "example": "The image attached to offer is inappropriate",
+            "description": "A validation message."
+          }
+        }
+      },
+      "ValidationErrorList": {
+        "type": "array",
+        "description": "A list of validation errors.",
+        "items": {
+          "$ref": "#/components/schemas/ValidationError"
+        }
+      },
+      "RejectionReason": {
+        "type": "object",
+        "description": "A rejection reason message.",
+        "required": [
+          "reasonMessage"
+        ],
+        "properties": {
+          "reasonMessage": {
+            "type": "string",
+            "example": "Product is prohibited by policy.",
+            "description": "A rejection reason message."
+          }
+        }
+      },
+      "RejectionReasonList": {
+        "type": "array",
+        "description": "A list of rejection reason messages.",
+        "items": {
+          "$ref": "#/components/schemas/RejectionReason"
+        }
+      },
+      "OfferMetadata": {
+        "type": "object",
+        "description": "Offer metadata.",
+        "properties": {
+          "validationErrors": {
+            "$ref": "#/components/schemas/ValidationErrorList"
+          },
+          "rejectionReasons": {
+            "$ref": "#/components/schemas/RejectionReasonList"
+          }
+        }
+      },
+      "StringIdentifier": {
+        "type": "string",
+        "description": "String identifier of resource.",
+        "example": "AB12345"
+      },
+      "ProductName": {
+        "type": "string",
+        "maxLength": 150,
+        "description": "Short name of the product.",
+        "example": "T-Shirt basic"
+      },
+      "ProductDescription": {
+        "type": "string",
+        "maxLength": 100000,
+        "description": "Product description.",
+        "example": "Basic T-Shirt, 100% cotton, V-neck"
+      },
+      "ProductBrand": {
+        "type": "string",
+        "description": "Product brand.",
+        "maxLength": 100,
+        "example": "MyBrand"
+      },
+      "AttributeValueItem": {
+        "type": "string",
+        "maxLength": 1024,
+        "example": "Broken"
+      },
+      "AttributeValue": {
+        "type": "object",
+        "description": "Values for attribute.",
+        "required": [
+          "id",
+          "values"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "lang": {
+            "$ref": "#/components/schemas/Lang"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValueItem"
+            }
+          }
+        }
+      },
+      "Model": {
+        "type": "string",
+        "maxLength": 100,
+        "example": "Basic V-neck"
+      },
+      "SuperModel": {
+        "type": "string",
+        "maxLength": 100,
+        "example": "T-Shirt"
+      },
+      "Sku": {
+        "type": "string",
+        "description": "Stock Keeping Unit.",
+        "maxLength": 100,
+        "example": "TSH-000-L"
+      },
+      "ManufacturerProductNumber": {
+        "type": "string",
+        "description": "Manufacturer Product Number."
+      },
+      "Ean": {
+        "type": "string",
+        "description": "European Article Number / International Article Number. It can be assigned if not previously set.\nOnce assigned, its value is fixed and cannot be changed.",
+        "maxLength": 100,
+        "example": "5904959447006"
+      },
+      "Dimension": {
+        "type": "object",
+        "description": "Object representing Dimension (whl) with item/package weight.",
+        "required": [
+          "width",
+          "height",
+          "length",
+          "weight"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Width of single item packaging in mm.",
+            "minimum": 0,
+            "example": 200
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Height of single item packaging in mm.",
+            "minimum": 0,
+            "example": 100
+          },
+          "length": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Length of single item packaging in mm.",
+            "minimum": 0,
+            "example": 300
+          },
+          "weight": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Weight of single item packaging in g.",
+            "minimum": 0,
+            "example": 340
+          }
+        }
+      },
+      "ProductInfo": {
+        "type": "object",
+        "description": "Product related information.",
+        "required": [
+          "name",
+          "description",
+          "brand",
+          "categoryId"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/ProductName"
+          },
+          "description": {
+            "$ref": "#/components/schemas/ProductDescription"
+          },
+          "brand": {
+            "$ref": "#/components/schemas/ProductBrand"
+          },
+          "categoryId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "attributes": {
+            "type": "array",
+            "description": "Defined Values of Attributes related to Category.",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValue"
+            }
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "superModel": {
+            "$ref": "#/components/schemas/SuperModel"
+          },
+          "sku": {
+            "$ref": "#/components/schemas/Sku"
+          },
+          "manufacturerProductNumber": {
+            "$ref": "#/components/schemas/ManufacturerProductNumber"
+          },
+          "ean": {
+            "$ref": "#/components/schemas/Ean"
+          },
+          "dimension": {
+            "$ref": "#/components/schemas/Dimension"
+          }
+        }
+      },
+      "QuantityForStock": {
+        "type": "integer",
+        "format": "int32",
+        "example": 1000,
+        "minimum": 0,
+        "maximum": 999999
+      },
+      "StockUnit": {
+        "type": "string",
+        "description": "The unit in which the stock level is expressed.",
+        "enum": [
+          "UNIT",
+          "PAIR",
+          "SET",
+          "OTHER"
+        ]
+      },
+      "Stock": {
+        "type": "object",
+        "description": "Information about number of item in stock.",
+        "required": [
+          "quantity",
+          "unit"
+        ],
+        "properties": {
+          "quantity": {
+            "$ref": "#/components/schemas/QuantityForStock"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/StockUnit"
+          }
+        }
+      },
+      "Currency": {
+        "type": "string",
+        "description": "ISO 4217 compliant currency code.",
+        "example": "PLN",
+        "minLength": 3,
+        "maxLength": 3,
+        "pattern": "^[A-Z]{3}$"
+      },
+      "Money": {
+        "type": "object",
+        "description": "Money - representation of amount and currency.",
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Amount of money.",
+            "example": 1.25
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          }
+        }
+      },
+      "Quantity": {
+        "type": "integer",
+        "format": "int32",
+        "example": 2,
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "DepositType": {
+        "type": "object",
+        "description": "Type of deposit for a reusable container.",
+        "required": [
+          "id",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          }
+        }
+      },
+      "DepositPosition": {
+        "type": "object",
+        "description": "Deposit for a containers of the product.",
+        "required": [
+          "quantity",
+          "depositType"
+        ],
+        "properties": {
+          "quantity": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "depositType": {
+            "$ref": "#/components/schemas/DepositType"
+          }
+        }
+      },
+      "DepositPositions": {
+        "type": "array",
+        "description": "Product related deposits.",
+        "items": {
+          "$ref": "#/components/schemas/DepositPosition"
+        }
+      },
+      "PriceTag": {
+        "type": "object",
+        "description": "Price of the item.",
+        "required": [
+          "grossPrice",
+          "taxRateInfo"
+        ],
+        "properties": {
+          "grossPrice": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "deposits": {
+            "$ref": "#/components/schemas/DepositPositions"
+          },
+          "taxRateInfo": {
+            "type": "string",
+            "description": "Tax rate information.",
+            "maxLength": 100,
+            "example": "23%"
+          }
+        }
+      },
+      "Manual": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "EXAMPLE PRODUCT AXZ-1234 User's Manual (English Version)",
+            "minLength": 5,
+            "maxLength": 500
+          },
+          "url": {
+            "type": "string",
+            "example": "https://inpost.pl/assets/axz-1234-example-manual.pdf",
+            "minLength": 9,
+            "maxLength": 2048
+          }
+        }
+      },
+      "PhoneNumber": {
+        "type": "string",
+        "description": "Phone number with country prefix starting with `+` sign.",
+        "example": "+48345678901",
+        "pattern": "^\\+\\d{3,15}$",
+        "maxLength": 16
+      },
+      "Street": {
+        "type": "string",
+        "description": "Street name"
+      },
+      "City": {
+        "type": "string",
+        "description": "City name."
+      },
+      "PostCode": {
+        "type": "string",
+        "description": "Postal code.",
+        "maxLength": 10,
+        "minLength": 3
+      },
+      "AddressState": {
+        "type": "string",
+        "description": "Address state, section or region of area."
+      },
+      "CountryCode": {
+        "type": "string",
+        "description": "Country code in ISO 3166-1 alpha-2 format.",
+        "pattern": "^[A-Z]{2}$",
+        "example": "EN"
+      },
+      "Building": {
+        "type": "string",
+        "description": "Building number."
+      },
+      "Flat": {
+        "type": "string",
+        "description": "Flat number."
+      },
+      "Address": {
+        "type": "object",
+        "description": "Address data",
+        "required": [
+          "street",
+          "city",
+          "postCode",
+          "countryCode",
+          "building"
+        ],
+        "properties": {
+          "street": {
+            "$ref": "#/components/schemas/Street"
+          },
+          "city": {
+            "$ref": "#/components/schemas/City"
+          },
+          "postCode": {
+            "$ref": "#/components/schemas/PostCode"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AddressState"
+          },
+          "countryCode": {
+            "$ref": "#/components/schemas/CountryCode"
+          },
+          "building": {
+            "$ref": "#/components/schemas/Building"
+          },
+          "flat": {
+            "$ref": "#/components/schemas/Flat"
+          }
+        }
+      },
+      "UnstructuredAddress": {
+        "type": "string",
+        "description": "Address, pre formated, defined as single string.",
+        "maxLength": 300,
+        "example": "inpost\nInPost Sp. z o.o.\nul. Wielicka 28\n30-552 Kraków\nPolska\nPL\ninpost.pl\n"
+      },
+      "Manufacturer": {
+        "type": "object",
+        "required": [
+          "name",
+          "email"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "Acme Co."
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "production@acme.com"
+          },
+          "phone": {
+            "$ref": "#/components/schemas/PhoneNumber"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "unstructuredAddress": {
+            "$ref": "#/components/schemas/UnstructuredAddress"
+          },
+          "responsiblePerson": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Responsible person."
+          }
+        }
+      },
+      "GpsrInfo": {
+        "type": "object",
+        "description": "General Product Safety Regulation related information.",
+        "properties": {
+          "manuals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Manual"
+            }
+          },
+          "manufacturer": {
+            "$ref": "#/components/schemas/Manufacturer"
+          },
+          "doesNotRequireGpsrInfo": {
+            "type": "boolean",
+            "description": "Previously named `productIntroducedBefore13122024`."
+          },
+          "safetyInformation": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "Safety information."
+          },
+          "batchNumber": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Batch number."
+          },
+          "ceMarking": {
+            "type": "boolean",
+            "description": "Conformité Européenne marking."
+          }
+        }
+      },
+      "ShippingTime": {
+        "type": "object",
+        "description": "Shipping Time details of Offer.",
+        "properties": {
+          "daysToShip": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of days needed by seller to ship package."
+          }
+        }
+      },
+      "AffiliationProductUrl": {
+        "type": "string",
+        "description": "Affiliation Product URL.",
+        "maxLength": 2048,
+        "example": "https://inpostbuy.pl/produkt/"
+      },
+      "ReturnPolicy": {
+        "type": "object",
+        "description": "Information about Return Policy for specific Offer.",
+        "properties": {
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "ComplaintPolicy": {
+        "type": "object",
+        "description": "Information about Complaint Policy for specific Offer.",
+        "properties": {
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "PostSale": {
+        "type": "object",
+        "properties": {
+          "returnPolicy": {
+            "$ref": "#/components/schemas/ReturnPolicy"
+          },
+          "complaintPolicy": {
+            "$ref": "#/components/schemas/ComplaintPolicy"
+          }
+        }
+      },
+      "Features": {
+        "type": "object",
+        "required": [
+          "refundable"
+        ],
+        "properties": {
+          "refundable": {
+            "type": "boolean",
+            "description": "Indicates whether the offer can be refunded. Default is true."
+          }
+        }
+      },
+      "GenericDateTime": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Date Time value.",
+        "example": "2025-02-15T13:45:30"
+      },
+      "Offer": {
+        "type": "object",
+        "description": "Offer.",
+        "required": [
+          "id",
+          "status",
+          "product",
+          "stock",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OfferStatus"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductInfo"
+          },
+          "stock": {
+            "$ref": "#/components/schemas/Stock"
+          },
+          "price": {
+            "$ref": "#/components/schemas/PriceTag"
+          },
+          "gpsr": {
+            "$ref": "#/components/schemas/GpsrInfo"
+          },
+          "shippingTime": {
+            "$ref": "#/components/schemas/ShippingTime"
+          },
+          "affiliationProductUrl": {
+            "$ref": "#/components/schemas/AffiliationProductUrl"
+          },
+          "postSale": {
+            "$ref": "#/components/schemas/PostSale"
+          },
+          "features": {
+            "$ref": "#/components/schemas/Features"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "OfferDetails": {
+        "type": "object",
+        "description": "Offer details.",
+        "required": [
+          "metadata",
+          "offer"
+        ],
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/OfferMetadata"
+          },
+          "offer": {
+            "$ref": "#/components/schemas/Offer"
+          }
+        }
+      },
+      "Offers": {
+        "type": "object",
+        "description": "Paged list of current Offers.",
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferDetails"
+            }
+          }
+        }
+      },
+      "ProductInfoProposal": {
+        "type": "object",
+        "description": "Product details Proposal which (if possible) can be matched to existing Product in our Product Catalog. When creating\nan Offer, either `ean` or combination of `brand` and `manufacturerProductNumber` should be provided.",
+        "required": [
+          "name",
+          "description",
+          "brand",
+          "categoryId"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/ProductName"
+          },
+          "description": {
+            "$ref": "#/components/schemas/ProductDescription"
+          },
+          "brand": {
+            "$ref": "#/components/schemas/ProductBrand"
+          },
+          "categoryId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "attributes": {
+            "type": "array",
+            "description": "Proposal to Values of Attributes related to Category.",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValue"
+            }
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "superModel": {
+            "$ref": "#/components/schemas/SuperModel"
+          },
+          "sku": {
+            "$ref": "#/components/schemas/Sku"
+          },
+          "manufacturerProductNumber": {
+            "$ref": "#/components/schemas/ManufacturerProductNumber"
+          },
+          "ean": {
+            "$ref": "#/components/schemas/Ean"
+          },
+          "dimension": {
+            "$ref": "#/components/schemas/Dimension"
+          }
+        }
+      },
+      "OfferProposal": {
+        "type": "object",
+        "description": "Offer proposal.",
+        "required": [
+          "product",
+          "stock",
+          "price"
+        ],
+        "properties": {
+          "externalId": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductInfoProposal"
+          },
+          "stock": {
+            "$ref": "#/components/schemas/Stock"
+          },
+          "price": {
+            "$ref": "#/components/schemas/PriceTag"
+          },
+          "gpsr": {
+            "$ref": "#/components/schemas/GpsrInfo"
+          },
+          "shippingTime": {
+            "$ref": "#/components/schemas/ShippingTime"
+          },
+          "affiliationProductUrl": {
+            "$ref": "#/components/schemas/AffiliationProductUrl"
+          },
+          "postSale": {
+            "$ref": "#/components/schemas/PostSale"
+          },
+          "features": {
+            "$ref": "#/components/schemas/Features"
+          }
+        }
+      },
+      "OfferCreated": {
+        "type": "object",
+        "description": "Offer created with id and status.",
+        "required": [
+          "commandId",
+          "offerId"
+        ],
+        "properties": {
+          "commandId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "offerId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          }
+        }
+      },
+      "BatchOffersProposal": {
+        "type": "array",
+        "description": "Batch offers proposal.",
+        "items": {
+          "$ref": "#/components/schemas/OfferProposal"
+        }
+      },
+      "BatchOffersCreated": {
+        "type": "array",
+        "description": "Batch offers created.",
+        "items": {
+          "$ref": "#/components/schemas/OfferCreated"
+        }
+      },
+      "OfferPricePatchItem": {
+        "type": "object",
+        "description": "Single batch item for updating price for a specific offer.",
+        "required": [
+          "offerId",
+          "price"
+        ],
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          }
+        }
+      },
+      "CommandStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "SUCCESS",
+          "FAILURE"
+        ]
+      },
+      "OfferCommandDetails": {
+        "type": "object",
+        "description": "Offer updated with id and status.",
+        "required": [
+          "commandId",
+          "offerId",
+          "status"
+        ],
+        "properties": {
+          "commandId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "offerId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CommandStatus"
+          }
+        }
+      },
+      "OfferStockPatchItem": {
+        "type": "object",
+        "description": "Single batch item for updating stock for a specific offer.",
+        "required": [
+          "offerId",
+          "stock"
+        ],
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "stock": {
+            "$ref": "#/components/schemas/Stock"
+          }
+        }
+      },
+      "UnmodifiableStringIdentifier": {
+        "type": "string",
+        "description": "String identifier of resource. It can be assigned if not previously set. Once assigned, its value is fixed and cannot be changed.",
+        "example": "AB12345"
+      },
+      "OfferPatch": {
+        "type": "object",
+        "description": "Offer proposal for patching purpose.",
+        "properties": {
+          "externalId": {
+            "$ref": "#/components/schemas/UnmodifiableStringIdentifier"
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductInfoProposal"
+          },
+          "stock": {
+            "$ref": "#/components/schemas/Stock"
+          },
+          "price": {
+            "$ref": "#/components/schemas/PriceTag"
+          },
+          "gpsr": {
+            "$ref": "#/components/schemas/GpsrInfo"
+          },
+          "shippingTime": {
+            "$ref": "#/components/schemas/ShippingTime"
+          },
+          "affiliationProductUrl": {
+            "$ref": "#/components/schemas/AffiliationProductUrl"
+          },
+          "postSale": {
+            "$ref": "#/components/schemas/PostSale"
+          }
+        }
+      },
+      "CommandDetails": {
+        "type": "object",
+        "description": "Describes issued command.",
+        "required": [
+          "commandId",
+          "status"
+        ],
+        "properties": {
+          "commandId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CommandStatus"
+          }
+        }
+      },
+      "AttachmentType": {
+        "type": "string",
+        "description": "The type of attachment that can be associated with an offer. It specifies the kind of document\nor file related to the item.",
+        "enum": [
+          "IMAGE",
+          "VIDEO",
+          "AUDIO",
+          "WARRANTY_CARD",
+          "MANUAL",
+          "ASSEMBLY_INSTRUCTION",
+          "SPECIFICATION_SHEET",
+          "CERTIFICATE",
+          "SIZE_CHART",
+          "PRODUCT_LABEL",
+          "ENERGY_LABEL",
+          "GENERAL_DOCUMENT",
+          "OTHER"
+        ]
+      },
+      "Url": {
+        "type": "string",
+        "format": "uri",
+        "description": "URL to the image or video resource that can be downloaded.",
+        "example": "https://example.com/api/v1/offers/2492b71e-46e3-4830-a9e1-d8cdbd1398f6/attachments/prettyProductPicture.jpg",
+        "maxLength": 2048
+      },
+      "AttachmentInfo": {
+        "type": "object",
+        "description": "Attachment.",
+        "required": [
+          "id",
+          "name",
+          "attachmentType",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "prettyProductPicture.jpg"
+          },
+          "attachmentType": {
+            "$ref": "#/components/schemas/AttachmentType"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "url": {
+            "$ref": "#/components/schemas/Url"
+          }
+        }
+      },
+      "Attachments": {
+        "type": "object",
+        "description": "Paged list of Attachments.",
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInfo"
+            }
+          }
+        }
+      },
+      "FilePayload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "description": "File payload."
+          }
+        }
+      },
+      "AttachmentFile": {
+        "type": "string",
+        "format": "binary"
+      },
+      "OfferEventType": {
+        "type": "string",
+        "enum": [
+          "CREATED",
+          "REJECTED",
+          "REOPENED",
+          "CLOSED",
+          "PUBLISHED",
+          "VALIDATION_FAILED",
+          "SOLDOUT",
+          "UPDATED"
+        ]
+      },
+      "OfferEventData": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          }
+        }
+      },
+      "OfferEvent": {
+        "type": "object",
+        "description": "Offer Event.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "offer": {
+            "$ref": "#/components/schemas/OfferEventData"
+          },
+          "offerEventType": {
+            "$ref": "#/components/schemas/OfferEventType"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "OffersEvents": {
+        "type": "object",
+        "description": "List of Offers Events.",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferEvent"
+            }
+          }
+        }
+      },
+      "ProductHint": {
+        "type": "object",
+        "description": "Product hint.",
+        "properties": {
+          "productId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "name": {
+            "$ref": "#/components/schemas/ProductName"
+          },
+          "description": {
+            "$ref": "#/components/schemas/ProductDescription"
+          },
+          "brand": {
+            "$ref": "#/components/schemas/ProductBrand"
+          },
+          "categoryId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "attributes": {
+            "type": "array",
+            "description": "Defined Values of Attributes related to Category.",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValue"
+            }
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "superModel": {
+            "$ref": "#/components/schemas/SuperModel"
+          },
+          "manufacturerProductNumber": {
+            "$ref": "#/components/schemas/ManufacturerProductNumber"
+          },
+          "ean": {
+            "$ref": "#/components/schemas/Ean"
+          },
+          "dimension": {
+            "$ref": "#/components/schemas/Dimension"
+          }
+        }
+      },
+      "Hint": {
+        "type": "object",
+        "description": "Matching product related definitions.",
+        "properties": {
+          "product": {
+            "$ref": "#/components/schemas/ProductHint"
+          },
+          "gpsr": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GpsrInfo"
+            }
+          }
+        }
+      },
+      "Hints": {
+        "type": "object",
+        "description": "Paged list of current ProductHints.",
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Hint"
+            }
+          }
+        }
+      },
+      "DepositLabel": {
+        "type": "object",
+        "description": "Deposit for a single item in product type label.",
+        "required": [
+          "name",
+          "depositType"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Deposit type name.",
+            "example": "Butelki PET i puszki metalowe"
+          },
+          "depositType": {
+            "$ref": "#/components/schemas/DepositType"
+          }
+        }
+      },
+      "OffersDepositTypes": {
+        "type": "object",
+        "description": "List of Offer Deposit Types",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepositLabel"
+            }
+          }
+        }
+      },
+      "OrderStatus": {
+        "type": "string",
+        "enum": [
+          "CREATED",
+          "ACCEPTED",
+          "REFUSED",
+          "REJECTED",
+          "CANCELED",
+          "UNKNOWN"
+        ],
+        "example": "CREATED",
+        "description": "Describes status of the order.\n* `CREATED` New order starts in that status.\n* `ACCEPTED` It can get accepted if it was paid. Merchant accepts it.\n* `CANCELED` Customer can make Order canceled if he decides not to continue purchase.\n* `REFUSED`  If Order cannot be served merchant can make it refused.\n* `REJECTED` If there is some technical difficulty and order cannot be continued system can make it rejected."
+      },
+      "OrderPaymentStatus": {
+        "type": "string",
+        "enum": [
+          "PAID",
+          "NOT_PAID"
+        ],
+        "example": "PAID",
+        "description": "Describes payment status of the order.\n* `PAID` Order has been paid.\n* `NOT_PAID` Order has not been paid yet."
+      },
+      "OrderSort": {
+        "type": "string",
+        "enum": [
+          "status",
+          "-status",
+          "updatedAt",
+          "-updatedAt",
+          "createdAt",
+          "-createdAt"
+        ],
+        "example": "-updatedAt"
+      },
+      "Customer": {
+        "type": "object",
+        "description": "Customer data.",
+        "required": [
+          "email",
+          "firstName",
+          "lastName",
+          "phoneNumber",
+          "address"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Buyer first name."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Buyer last name."
+          },
+          "phoneNumber": {
+            "$ref": "#/components/schemas/PhoneNumber"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          }
+        }
+      },
+      "InvoiceDetails": {
+        "type": "object",
+        "description": "Details and data required to create Invoice.",
+        "required": [
+          "email",
+          "legalForm"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "legalForm": {
+            "type": "string",
+            "enum": [
+              "PERSON",
+              "COMPANY",
+              "UNKNOWN"
+            ]
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "taxIdPrefix": {
+            "type": "string"
+          },
+          "taxId": {
+            "type": "string"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          }
+        }
+      },
+      "DeliveryMethodType": {
+        "type": "string",
+        "description": "Type of delivery, which describes how package/s would be delivered directly to customer.",
+        "enum": [
+          "APM",
+          "COURIER",
+          "UNKNOWN"
+        ]
+      },
+      "PackageStatus": {
+        "type": "string",
+        "enum": [
+          "NEW",
+          "SENT",
+          "RECEIVED",
+          "UNKNOWN"
+        ],
+        "example": "SENT",
+        "description": "Reflects status of package of the Order items."
+      },
+      "Parcel": {
+        "type": "object",
+        "required": [
+          "trackingNumber",
+          "createdAt",
+          "status"
+        ],
+        "properties": {
+          "trackingNumber": {
+            "type": "string"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PackageStatus"
+          }
+        }
+      },
+      "Delivery": {
+        "type": "object",
+        "required": [
+          "deliveryType",
+          "parcels"
+        ],
+        "properties": {
+          "deliveryType": {
+            "$ref": "#/components/schemas/DeliveryMethodType"
+          },
+          "parcels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Parcel"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "deliveryPoint": {
+            "type": "string"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "$ref": "#/components/schemas/PhoneNumber"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "expectedDeliveryDate": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "OrderProduct": {
+        "type": "object",
+        "required": [
+          "productId",
+          "name"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ean": {
+            "$ref": "#/components/schemas/Ean"
+          },
+          "sku": {
+            "$ref": "#/components/schemas/Sku"
+          }
+        }
+      },
+      "OrderOfferInfo": {
+        "type": "object",
+        "required": [
+          "offerId",
+          "product",
+          "price"
+        ],
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "product": {
+            "$ref": "#/components/schemas/OrderProduct"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          }
+        }
+      },
+      "OrderLineItem": {
+        "type": "object",
+        "required": [
+          "offer"
+        ],
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/OrderOfferInfo"
+          }
+        }
+      },
+      "PaymentType": {
+        "type": "string",
+        "enum": [
+          "CARD",
+          "CARD_TOKEN",
+          "GOOGLE_PAY",
+          "APPLE_PAY",
+          "BLIK_CODE",
+          "BLIK_TOKEN",
+          "PAY_BY_LINK",
+          "SHOPPING_LIMIT",
+          "DEFERRED_PAYMENT",
+          "CASH_ON_DELIVERY",
+          "UNKNOWN"
+        ]
+      },
+      "Payment": {
+        "type": "object",
+        "required": [
+          "paymentId",
+          "paymentType",
+          "paymentDate"
+        ],
+        "properties": {
+          "paymentId": {
+            "type": "string"
+          },
+          "paymentType": {
+            "$ref": "#/components/schemas/PaymentType"
+          },
+          "paymentDate": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "PaymentDetails": {
+        "type": "object",
+        "required": [
+          "selectedPaymentType",
+          "payments"
+        ],
+        "properties": {
+          "selectedPaymentType": {
+            "$ref": "#/components/schemas/PaymentType"
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Payment"
+            }
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "description": "Placed Order object.",
+        "required": [
+          "id",
+          "organizationId",
+          "createdAt",
+          "status",
+          "delivery",
+          "orderLines",
+          "finalPrice",
+          "paymentDetails"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          },
+          "organizationId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "invoice": {
+            "$ref": "#/components/schemas/InvoiceDetails"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/Delivery"
+          },
+          "orderLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineItem"
+            }
+          },
+          "finalPrice": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "paymentDetails": {
+            "$ref": "#/components/schemas/PaymentDetails"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "Orders": {
+        "type": "object",
+        "description": "Paged list of Orders.",
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          }
+        }
+      },
+      "OrderEventType": {
+        "type": "string",
+        "enum": [
+          "CREATED",
+          "ACCEPTED",
+          "REFUSED",
+          "REJECTED",
+          "CANCELLED",
+          "PAID",
+          "PARTIALLY_REFUNDED",
+          "REFUNDED",
+          "SHIPPED",
+          "RETURN_CREATED",
+          "UPDATED"
+        ],
+        "example": "CREATED",
+        "description": "Types of events that can happen to an order."
+      },
+      "OrderEventData": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          }
+        }
+      },
+      "OrderEvent": {
+        "type": "object",
+        "description": "Order Event.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "order": {
+            "$ref": "#/components/schemas/OrderEventData"
+          },
+          "orderEventType": {
+            "$ref": "#/components/schemas/OrderEventType"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "OrdersEvents": {
+        "type": "object",
+        "description": "Paged list of Orders events.",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderEvent"
+            }
+          }
+        }
+      },
+      "OrdersDeliveryMethods": {
+        "type": "array",
+        "description": "List of Orders delivery methods.",
+        "items": {
+          "$ref": "#/components/schemas/DeliveryMethodType"
+        }
+      },
+      "DeliveryMethod": {
+        "type": "object",
+        "required": [
+          "code",
+          "name"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/DeliveryMethodType"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "OrdersDeliveryMethodsV2": {
+        "type": "array",
+        "description": "List of Orders delivery methods.",
+        "items": {
+          "$ref": "#/components/schemas/DeliveryMethod"
+        }
+      },
+      "ReturnStatus": {
+        "type": "string",
+        "enum": [
+          "ACCEPTED",
+          "REJECTED"
+        ],
+        "description": "Status of the return:\n* `ACCEPTED` - Accepted by merchant\n* `REJECTED` - Rejected by merchant"
+      },
+      "Client": {
+        "type": "object",
+        "description": "Client who made the return request",
+        "required": [
+          "firstName",
+          "lastName",
+          "email",
+          "phoneNumber"
+        ],
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "Client first name.",
+            "example": "Jan"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Client last name.",
+            "example": "Kowalski"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Client email address.",
+            "example": "jan.kowalski@example.com"
+          },
+          "phoneNumber": {
+            "$ref": "#/components/schemas/PhoneNumber"
+          }
+        }
+      },
+      "ReturnReason": {
+        "type": "object",
+        "description": "Reason for return.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "text": {
+            "type": "string",
+            "description": "Return reason text.",
+            "example": "Product defect"
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "name"
+        ]
+      },
+      "OfferInfo": {
+        "type": "object",
+        "required": [
+          "offerId",
+          "product",
+          "price"
+        ],
+        "properties": {
+          "offerId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "product": {
+            "$ref": "#/components/schemas/Product"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          }
+        }
+      },
+      "LineItem": {
+        "type": "object",
+        "required": [
+          "offer"
+        ],
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/OfferInfo"
+          }
+        }
+      },
+      "TrackingNumber": {
+        "type": "string",
+        "description": "Tracking number identifier.",
+        "example": "PKG789456123"
+      },
+      "Return": {
+        "type": "object",
+        "description": "Return return details",
+        "required": [
+          "id",
+          "orderId",
+          "client",
+          "orderLines",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/StringIdentifier"
+          },
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "returnReason": {
+            "$ref": "#/components/schemas/ReturnReason"
+          },
+          "orderLines": {
+            "type": "array",
+            "description": "Order line items.",
+            "items": {
+              "$ref": "#/components/schemas/LineItem"
+            }
+          },
+          "trackingNumber": {
+            "$ref": "#/components/schemas/TrackingNumber"
+          },
+          "originalTrackingNumber": {
+            "$ref": "#/components/schemas/TrackingNumber"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReturnStatus"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "deliveredAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "ReturnList": {
+        "type": "object",
+        "description": "Paginated list of returns",
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Return"
+            }
+          }
+        }
+      },
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Success message.",
+            "example": "Return status updated successfully."
+          }
+        }
+      },
+      "RefundRequest": {
+        "type": "object",
+        "description": "Optional amount, if not provided processing whole refund.",
+        "required": [
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          }
+        }
+      },
+      "RefundStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "SUCCESS",
+          "FAILED"
+        ],
+        "description": "Status of the refund:\n* `PENDING` - Refund is being processed\n* `SUCCESS` - Refund completed successfully\n* `FAILED` - Refund failed"
+      },
+      "RefundResponse": {
+        "type": "object",
+        "properties": {
+          "refundAmount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RefundStatus"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the refund request.",
+            "example": "Refund requested by merchant."
+          }
+        }
+      },
+      "ResolutionQuery": {
+        "type": "string",
+        "description": "Resolution decision describing how the claim was actually resolved.\nUsed for filtering claims by their resolution.",
+        "enum": [
+          "REJECTED",
+          "PARTIAL_REFUND",
+          "REFUND"
+        ]
+      },
+      "RequestedClaimState": {
+        "type": "string",
+        "enum": [
+          "APPROVED",
+          "REJECTED",
+          "RESOLUTION_IN_PROGRESS"
+        ],
+        "description": "Current state of the Claim in the processing workflow. Provided for claim filtering."
+      },
+      "ClaimSort": {
+        "type": "string",
+        "enum": [
+          "expires_at",
+          "-expires_at",
+          "state",
+          "-state",
+          "submission_date",
+          "-submission_date"
+        ],
+        "default": "submission_date",
+        "example": "submission_date"
+      },
+      "ClaimOrderDetails": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          }
+        }
+      },
+      "ClaimState": {
+        "type": "string",
+        "enum": [
+          "APPROVED",
+          "REJECTED",
+          "RESOLUTION_IN_PROGRESS"
+        ],
+        "description": "Current state of the Claim in the processing workflow.",
+        "example": "APPROVED"
+      },
+      "ClaimantSummary": {
+        "type": "object",
+        "description": "Basic information about the person making the claim for listing views.",
+        "required": [
+          "email",
+          "firstName",
+          "lastName",
+          "phoneNumber"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "john.doe@example.com"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Customer first name.",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Customer last name.",
+            "example": "Doe"
+          },
+          "phoneNumber": {
+            "$ref": "#/components/schemas/PhoneNumber"
+          }
+        }
+      },
+      "ClaimResolution": {
+        "type": "string",
+        "enum": [
+          "REJECTED",
+          "PARTIAL_REFUND",
+          "REFUND"
+        ],
+        "nullable": true,
+        "description": "Resolution decision for the claim, if available."
+      },
+      "RequestedResolution": {
+        "type": "string",
+        "enum": [
+          "PARTIAL_REFUND",
+          "REFUND"
+        ],
+        "description": "Requested resolution method for the claim.",
+        "example": "REFUND"
+      },
+      "ClaimSpecificationSummary": {
+        "type": "object",
+        "description": "Summary of the claim specification for listing views.",
+        "required": [
+          "claimTypeDescription",
+          "requestedResolution"
+        ],
+        "properties": {
+          "claimTypeDescription": {
+            "type": "string",
+            "description": "Localized description for the Claim Type based on Accept-Language header.",
+            "maxLength": 255,
+            "example": "Product does not have the properties stated in the offer."
+          },
+          "requestedResolution": {
+            "$ref": "#/components/schemas/RequestedResolution"
+          }
+        }
+      },
+      "ClaimSummaryResponse": {
+        "type": "object",
+        "description": "Condensed claim information for listing views.",
+        "required": [
+          "claimId",
+          "createdAt",
+          "expiresAt",
+          "relatedOrder",
+          "state"
+        ],
+        "properties": {
+          "claimId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "relatedOrder": {
+            "$ref": "#/components/schemas/ClaimOrderDetails"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ClaimState"
+          },
+          "claimant": {
+            "$ref": "#/components/schemas/ClaimantSummary"
+          },
+          "resolution": {
+            "$ref": "#/components/schemas/ClaimResolution"
+          },
+          "specification": {
+            "$ref": "#/components/schemas/ClaimSpecificationSummary"
+          }
+        }
+      },
+      "ClaimListResponse": {
+        "type": "object",
+        "description": "Paged list of claims.",
+        "required": [
+          "items",
+          "page"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClaimSummaryResponse"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/Page"
+          }
+        }
+      },
+      "Claimant": {
+        "type": "object",
+        "description": "Information about the person making the claim.",
+        "required": [
+          "email",
+          "firstName",
+          "lastName",
+          "phoneNumber"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "john.doe@example.com"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Customer first name.",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Customer last name.",
+            "example": "Doe"
+          },
+          "phoneNumber": {
+            "$ref": "#/components/schemas/PhoneNumber"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          }
+        }
+      },
+      "ClaimType": {
+        "type": "object",
+        "description": "Type of claim being submitted (reason for complaint). The description is located based on the Accept-Language header.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "description": {
+            "type": "string",
+            "description": "Localized description for the Claim Type based on Accept-Language header.",
+            "example": "Product does not have the properties stated in the offer."
+          }
+        }
+      },
+      "ClaimsAttachmentType": {
+        "type": "string",
+        "enum": [
+          "GENERAL_DOCUMENT",
+          "IMAGE",
+          "VIDEO",
+          "PDF"
+        ],
+        "description": "Types of attachments. These types map to specific MIME types as follows:\n\n| AttachmentType    | Associated MIME Types                                  |\n|-------------------|--------------------------------------------------------|\n| `GENERAL_DOCUMENT`  | `application/octet-stream` and other document formats    |\n| `IMAGE`             | `image/jpeg`, `image/png`, `image/gif` and other images     |\n| `VIDEO`             | `video/mp4`, `video/avi` and other video formats          |\n| `PDF`               | `application/pdf`                                        |\n\nThe specific MIME type of each attachment is provided in the `contentType` property.",
+        "example": "IMAGE"
+      },
+      "Attachment": {
+        "type": "object",
+        "description": "Details of an attachment associated with a claim, such as images or documents supporting the claim.",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ClaimsAttachmentType"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "MIME type of the attachment.",
+            "example": "application/pdf"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Original filename of the attachment.",
+            "example": "product_defect.jpg"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Size of the attachment in bytes.",
+            "example": 234567
+          }
+        }
+      },
+      "ClaimSpecification": {
+        "type": "object",
+        "description": "Detailed specification of the claim.",
+        "required": [
+          "claimType",
+          "issueDescription",
+          "requestedResolution"
+        ],
+        "properties": {
+          "claimType": {
+            "$ref": "#/components/schemas/ClaimType"
+          },
+          "issueDescription": {
+            "type": "string",
+            "description": "Detailed description of the issue leading to the claim.",
+            "maxLength": 1000,
+            "example": "Product incomplete, missing spare part."
+          },
+          "requestedResolution": {
+            "$ref": "#/components/schemas/RequestedResolution"
+          },
+          "partialRefundPercent": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Requested percentage of refund amount. Only applicable when requestedResolution is PARTIAL_REFUND.",
+            "example": 50
+          },
+          "supportingDocuments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Attachment"
+            }
+          }
+        }
+      },
+      "ClaimResponse": {
+        "type": "object",
+        "description": "Details of a claim.",
+        "required": [
+          "claimId",
+          "createdAt",
+          "claimant",
+          "expiresAt",
+          "orderLines",
+          "relatedOrder",
+          "specification",
+          "state"
+        ],
+        "properties": {
+          "claimId": {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "claimant": {
+            "$ref": "#/components/schemas/Claimant"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          },
+          "orderLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineItem"
+            }
+          },
+          "relatedOrder": {
+            "$ref": "#/components/schemas/ClaimOrderDetails"
+          },
+          "resolution": {
+            "$ref": "#/components/schemas/ClaimResolution"
+          },
+          "specification": {
+            "$ref": "#/components/schemas/ClaimSpecification"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ClaimState"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        }
+      },
+      "ResolutionDescription": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Optional comment for the resolution decision.",
+            "maxLength": 1000,
+            "example": "After analyzing the documentation provided, we decided to reject the complaint."
+          }
+        }
+      },
+      "ClaimTypes": {
+        "type": "object",
+        "description": "List of claim types retrieved successfully.",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClaimType"
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "Organization": {
+        "description": "List of active organizations available for integration.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Organization"
+              }
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "Response for Bad Request.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Response for Unauthorized operation call.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "errorCode": "UNAUTHORIZED",
+              "errorMessage": "You're not authenticated to be able to perform this request."
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Response for Too Many Requests error.",
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "errorCode": "RATE_LIMIT",
+              "errorMessage": "You have extended your rate limits for this hour."
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "Response for Internal Server Error.",
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "errorCode": "INTERNAL_SERVER_ERROR",
+              "errorMessage": "Fatal issue just happened."
+            }
+          }
+        }
+      },
+      "Categories": {
+        "description": "List of Categories. Basic structure without metadata and relations.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Category"
+              }
+            },
+            "examples": {
+              "depth0": {
+                "summary": "Root call with depth level 0.",
+                "value": [
+                  {
+                    "id": "67909821-cc25-45ec-80ce-5ac4f2f01032",
+                    "leaf": false,
+                    "name": "Consumer Electronics",
+                    "doesNotRequireGpsrInfo": true,
+                    "description": "TVs, Audio, Notebooks and other stuff."
+                  },
+                  {
+                    "id": "7f3b0598-5fd7-4cf6-8385-6a7cd44a6d74",
+                    "leaf": false,
+                    "name": "Health",
+                    "doesNotRequireGpsrInfo": true,
+                    "description": "Health products and all products related to healthy life."
+                  }
+                ]
+              },
+              "byIdDepth1": {
+                "summary": "Specified categoryId with depth level 1.",
+                "value": [
+                  {
+                    "id": "67909821-cc25-45ec-80ce-5ac4f2f01032",
+                    "leaf": false,
+                    "name": "Consumer Electronics",
+                    "doesNotRequireGpsrInfo": true,
+                    "description": "TVs, Audio, Notebooks and other stuff.",
+                    "children": [
+                      {
+                        "id": "f413f17b-3dec-40ae-b305-0017cd038130",
+                        "leaf": false,
+                        "name": "TVs",
+                        "doesNotRequireGpsrInfo": true,
+                        "description": "TVs and other screens."
+                      },
+                      {
+                        "id": "151d3d67-1712-4759-96cd-d613edabd392",
+                        "leaf": true,
+                        "name": "Notebooks",
+                        "doesNotRequireGpsrInfo": false,
+                        "description": "Notebooks laptops and ultrabooks."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "depth2": {
+                "summary": "Specified categoryId with depth level 2.",
+                "value": [
+                  {
+                    "id": "67909821-cc25-45ec-80ce-5ac4f2f01032",
+                    "leaf": false,
+                    "name": "Consumer Electronics",
+                    "doesNotRequireGpsrInfo": true,
+                    "description": "TVs, Audio, Notebooks and other stuff.",
+                    "children": [
+                      {
+                        "id": "f413f17b-3dec-40ae-b305-0017cd038130",
+                        "leaf": false,
+                        "name": "TVs",
+                        "doesNotRequireGpsrInfo": true,
+                        "description": "TVs and other screens.",
+                        "children": [
+                          {
+                            "id": "5970f9db-22ca-4b0e-a3fb-ba7c75bdf970",
+                            "leaf": true,
+                            "name": "Flat TVs",
+                            "doesNotRequireGpsrInfo": true,
+                            "description": "Lorem ipsum."
+                          },
+                          {
+                            "id": "0e7ee88b-205b-40ad-9883-56cf47de0803",
+                            "leaf": true,
+                            "name": "Old fasion fat TVs",
+                            "doesNotRequireGpsrInfo": true,
+                            "description": "Lorem ipsum."
+                          }
+                        ]
+                      },
+                      {
+                        "id": "151d3d67-1712-4759-96cd-d613edabd392",
+                        "leaf": true,
+                        "name": "Notebooks",
+                        "doesNotRequireGpsrInfo": true,
+                        "description": "Notebooks laptops and ultrabooks."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "CategoryDetailed": {
+        "description": "Detailed Category object which contains details about its relations,\nmetadata and possible attributes or children.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CategoryDetailed"
+            },
+            "examples": {
+              "leaf": {
+                "summary": "Leaf.",
+                "value": {
+                  "id": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67",
+                  "leaf": true,
+                  "name": "Health",
+                  "description": "Health products and all products related to healthy life.",
+                  "doesNotRequireGpsrInfo": true,
+                  "relations": [
+                    {
+                      "id": "bcb53835-8870-4160-9123-1a50011e703e",
+                      "relation": "MAIN_PARENT"
+                    }
+                  ]
+                }
+              },
+              "topCategory": {
+                "summary": "Category with children.",
+                "value": {
+                  "id": "67909821-cc25-45ec-80ce-5ac4f2f01032",
+                  "leaf": false,
+                  "name": "Consumer Electronics",
+                  "description": "TVs, Audio, Notebooks and other stuff.",
+                  "doesNotRequireGpsrInfo": true,
+                  "metadata": {
+                    "last-updated": "2025-02-15T13:45:30Z",
+                    "other-example": "lipsum lorem"
+                  },
+                  "children": [
+                    {
+                      "id": "f413f17b-3dec-40ae-b305-0017cd038130",
+                      "leaf": true,
+                      "name": "TVs",
+                      "description": "TVs and other screens.",
+                      "doesNotRequireGpsrInfo": true,
+                      "relations": [
+                        {
+                          "id": "67909821-cc25-45ec-80ce-5ac4f2f01032",
+                          "relation": "MAIN_PARENT"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "151d3d67-1712-4759-96cd-d613edabd392",
+                      "leaf": true,
+                      "name": "Notebooks",
+                      "description": "Notebooks laptops and ultrabooks.",
+                      "doesNotRequireGpsrInfo": true,
+                      "relations": [
+                        {
+                          "id": "67909821-cc25-45ec-80ce-5ac4f2f01032",
+                          "relation": "MAIN_PARENT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Response for Not Found error.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "AttributeDefinitionsList": {
+        "description": "Attribute Definition list.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AttributeDefinition"
+              }
+            }
+          }
+        }
+      },
+      "OffersList": {
+        "description": "Lists current Offers with paging.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Offers"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Response for Forbidden operation call.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "errorCode": "FORBIDDEN",
+              "errorMessage": "You're not allowed to perform this action."
+            }
+          }
+        }
+      },
+      "OfferCreated": {
+        "description": "Offer creation result.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OfferCreated"
+            }
+          }
+        }
+      },
+      "BatchOffersCreated": {
+        "description": "Batch Offers creation result.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchOffersCreated"
+            }
+          }
+        }
+      },
+      "OfferCommandDetails": {
+        "description": "Details about processed Command.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/OfferCommandDetails"
+              }
+            }
+          }
+        }
+      },
+      "OfferDetails": {
+        "description": "Returns Offer Details.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OfferDetails"
+            }
+          }
+        }
+      },
+      "CommandDetails": {
+        "description": "Details about processed Command.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CommandDetails"
+            }
+          }
+        }
+      },
+      "UnprocessableContent": {
+        "description": "Response for Unprocessable Content.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Attachments": {
+        "description": "Lists attachments with paging.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Attachments"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "Response for unsupported media type or invalid attachment provided.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "errorCode": "UNSUPPORTED_ATTACHMENT",
+              "errorMessage": "File extension is not accepted."
+            }
+          }
+        }
+      },
+      "AttachmentFile": {
+        "description": "File download which is related with specified Attachment.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/octed-stream": {
+            "schema": {
+              "$ref": "#/components/schemas/AttachmentFile"
+            }
+          }
+        }
+      },
+      "OffersEvents": {
+        "description": "Lists Offers Events.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OffersEvents"
+            }
+          }
+        }
+      },
+      "ProductHints": {
+        "description": "Returns Product Hints with paging.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Hints"
+            }
+          }
+        }
+      },
+      "OffersDepositTypes": {
+        "description": "Lists Offers Deposit Types.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OffersDepositTypes"
+            },
+            "examples": {
+              "common-example": {
+                "description": "Common example of deposit types",
+                "value": {
+                  "data": [
+                    {
+                      "name": "Szklane butelki wielokrotnego użytku",
+                      "depositType": {
+                        "id": "0bf37aa8-1dc2-4d1e-82d4-14524826db21",
+                        "price": {
+                          "amount": 1,
+                          "currency": "PLN"
+                        }
+                      }
+                    },
+                    {
+                      "name": "Butelki PET i puszki metalowe",
+                      "depositType": {
+                        "id": "b775520a-7179-437b-b9ce-3ee9e1e74a4f",
+                        "price": {
+                          "amount": 0.5,
+                          "currency": "PLN"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Orders": {
+        "description": "Lists Orders with paging.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Orders"
+            }
+          }
+        }
+      },
+      "OrderDetails": {
+        "description": "Returns Order Details.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Order"
+            }
+          }
+        }
+      },
+      "OrdersEvents": {
+        "description": "Lists Orders events with paging.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdersEvents"
+            }
+          }
+        }
+      },
+      "OrdersDeliveryMethods": {
+        "description": "Lists Orders delivery methods.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdersDeliveryMethods"
+            }
+          }
+        }
+      },
+      "OrdersDeliveryMethodsV2": {
+        "description": "Lists Orders delivery methods.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdersDeliveryMethodsV2"
+            }
+          }
+        }
+      },
+      "ReturnListResponse": {
+        "description": "Successful retrieval of returns.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ReturnList"
+            }
+          }
+        }
+      },
+      "ReturnResponse": {
+        "description": "Successful retrieval of return details.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Return"
+            }
+          }
+        }
+      },
+      "SuccessfulUpdateResponse": {
+        "description": "Updated successfully.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SuccessResponse"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Response for Conflict.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RefundResponse": {
+        "description": "Refund response object.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RefundResponse"
+            }
+          }
+        }
+      },
+      "ClaimListResponse": {
+        "description": "Successful retrieval of claims.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClaimListResponse"
+            }
+          }
+        }
+      },
+      "ClaimResponse": {
+        "description": "Successful retrieval of claim details.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClaimResponse"
+            }
+          }
+        }
+      },
+      "ClaimTypesResponse": {
+        "description": "List of claim types retrieved successfully.",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ClaimTypes"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}
