@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **gpsr** | [**\NetSeven\InpostBuyModel\GpsrInfo**](GpsrInfo.md) |  | [optional]
 **shipping_time** | [**\NetSeven\InpostBuyModel\ShippingTime**](ShippingTime.md) |  | [optional]
 **affiliation_product_url** | **string** | Affiliation Product URL. | [optional]
+**images** | [**\NetSeven\InpostBuyModel\Image[]**](Image.md) |  | [optional]
 **post_sale** | [**\NetSeven\InpostBuyModel\PostSale**](PostSale.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

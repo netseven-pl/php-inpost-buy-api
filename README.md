@@ -1,4 +1,4 @@
-# php-inpost-buy-api
+# inpost-buy-api-php
 
 Welcome to the InPost Buy API documentation.
 This API serves as a powerful intermediary between merchants and InPost Buy shopping
@@ -118,49 +118,49 @@ try {
 
 All URIs are relative to *https://stage-api.inpost-group.com/inpsa*
 
-| Class                      | Method                                                                                                                                     | HTTP request                                                                                 | Description                               |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| *CategoriesApi*            | [**getCategoriesAttributesByCategoryIdV1**](docs/Api/CategoriesApi.md#getcategoriesattributesbycategoryidv1)                               | **GET** /v1/categories/{categoryId}/attributes                                               | Get Category Attributes                   |
-| *CategoriesApi*            | [**getCategoriesByIdV1**](docs/Api/CategoriesApi.md#getcategoriesbyidv1)                                                                   | **GET** /v1/categories/{categoryId}                                                          | Get Category details                      |
-| *CategoriesApi*            | [**getCategoriesV1**](docs/Api/CategoriesApi.md#getcategoriesv1)                                                                           | **GET** /v1/categories                                                                       | Browse Category tree                      |
-| *OfferAttachmentsApi*      | [**deleteOffersAttachmentsByOfferIdAndAttachmentIdV1**](docs/Api/OfferAttachmentsApi.md#deleteoffersattachmentsbyofferidandattachmentidv1) | **DELETE** /v1/organizations/{organizationId}/offers/{offerId}/attachments/{attachmentId}    | Delete Offer Attachment                   |
-| *OfferAttachmentsApi*      | [**getOffersAttachmentsByOfferIdAndAttachmentIdV1**](docs/Api/OfferAttachmentsApi.md#getoffersattachmentsbyofferidandattachmentidv1)       | **GET** /v1/organizations/{organizationId}/offers/{offerId}/attachments/{attachmentId}       | Download Offer Attachment                 |
-| *OfferAttachmentsApi*      | [**getOffersAttachmentsByOfferIdV1**](docs/Api/OfferAttachmentsApi.md#getoffersattachmentsbyofferidv1)                                     | **GET** /v1/organizations/{organizationId}/offers/{offerId}/attachments                      | Get Offer Attachments                     |
-| *OfferAttachmentsApi*      | [**postOffersAttachmentsByOfferIdV1**](docs/Api/OfferAttachmentsApi.md#postoffersattachmentsbyofferidv1)                                   | **POST** /v1/organizations/{organizationId}/offers/{offerId}/attachments                     | Create Attachment for Offer               |
-| *OffersApi*                | [**getOffersByIdV1**](docs/Api/OffersApi.md#getoffersbyidv1)                                                                               | **GET** /v1/organizations/{organizationId}/offers/{offerId}                                  | Get Offer details                         |
-| *OffersApi*                | [**getOffersCommandsByIdV1**](docs/Api/OffersApi.md#getofferscommandsbyidv1)                                                               | **GET** /v1/organizations/{organizationId}/offers/commands/{commandId}                       | Offers Command Status                     |
-| *OffersApi*                | [**getOffersDepositTypesV1**](docs/Api/OffersApi.md#getoffersdeposittypesv1)                                                               | **GET** /v1/offers/deposit-types                                                             | List Deposit Types                        |
-| *OffersApi*                | [**getOffersEventsV1**](docs/Api/OffersApi.md#getofferseventsv1)                                                                           | **GET** /v1/organizations/{organizationId}/offers/events                                     | Lists Offers Events                       |
-| *OffersApi*                | [**getOffersHintV1**](docs/Api/OffersApi.md#getoffershintv1)                                                                               | **GET** /v1/organizations/{organizationId}/offers/hint                                       | Hint product info, gpsr info and category |
-| *OffersApi*                | [**getOffersV1**](docs/Api/OffersApi.md#getoffersv1)                                                                                       | **GET** /v1/organizations/{organizationId}/offers                                            | Lists Offers                              |
-| *OffersApi*                | [**patchOffersByIdV1**](docs/Api/OffersApi.md#patchoffersbyidv1)                                                                           | **PATCH** /v1/organizations/{organizationId}/offers/{offerId}                                | Partially update Offer                    |
-| *OffersApi*                | [**patchUpdateOfferStocksBatchV1**](docs/Api/OffersApi.md#patchupdateofferstocksbatchv1)                                                   | **PATCH** /v1/organizations/{organizationId}/offers/stocks                                   | Batch Update Offer Stock                  |
-| *OffersApi*                | [**postBatchOffersV1**](docs/Api/OffersApi.md#postbatchoffersv1)                                                                           | **POST** /v1/organizations/{organizationId}/offers/batch                                     | Batch Offer creation                      |
-| *OffersApi*                | [**postOffersCloseByOfferIdV1**](docs/Api/OffersApi.md#postoffersclosebyofferidv1)                                                         | **POST** /v1/organizations/{organizationId}/offers/{offerId}/close                           | Close Offer                               |
-| *OffersApi*                | [**postOffersReopenByOfferIdV1**](docs/Api/OffersApi.md#postoffersreopenbyofferidv1)                                                       | **POST** /v1/organizations/{organizationId}/offers/{offerId}/reopen                          | Reopen Offer                              |
-| *OffersApi*                | [**postOffersV1**](docs/Api/OffersApi.md#postoffersv1)                                                                                     | **POST** /v1/organizations/{organizationId}/offers                                           | Create new Offer                          |
-| *OrdersApi*                | [**acceptReturnV1**](docs/Api/OrdersApi.md#acceptreturnv1)                                                                                 | **POST** /v1/organizations/{organizationId}/returns/{returnId}/accept                        | Accept Return                             |
-| *OrdersApi*                | [**getClaimByIdV1**](docs/Api/OrdersApi.md#getclaimbyidv1)                                                                                 | **GET** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}                 | Get single claim details                  |
-| *OrdersApi*                | [**getClaimsForOrganizationV1**](docs/Api/OrdersApi.md#getclaimsfororganizationv1)                                                         | **GET** /v1/organizations/{organizationId}/claims                                            | Get list of organization claims           |
-| *OrdersApi*                | [**getOrdersByIdV1**](docs/Api/OrdersApi.md#getordersbyidv1)                                                                               | **GET** /v1/organizations/{organizationId}/orders/{orderId}                                  | Get Order details                         |
-| *OrdersApi*                | [**getOrdersClaimTypesDictionaryV1**](docs/Api/OrdersApi.md#getordersclaimtypesdictionaryv1)                                               | **GET** /v1/orders/claim-types                                                               | Get claim types dictionary                |
-| *OrdersApi*                | [**getOrdersCommandsByIdV1**](docs/Api/OrdersApi.md#getorderscommandsbyidv1)                                                               | **GET** /v1/organizations/{organizationId}/orders/commands/{commandId}                       | Orders Command Status                     |
-| *OrdersApi*                | [**getOrdersDeliveryMethodsV1**](docs/Api/OrdersApi.md#getordersdeliverymethodsv1)                                                         | **GET** /v1/orders/delivery-methods                                                          | List Delivery Methods                     |
-| *OrdersApi*                | [**getOrdersDeliveryMethodsV2**](docs/Api/OrdersApi.md#getordersdeliverymethodsv2)                                                         | **GET** /v2/orders/delivery-methods                                                          | List Delivery Methods                     |
-| *OrdersApi*                | [**getOrdersEventsV1**](docs/Api/OrdersApi.md#getorderseventsv1)                                                                           | **GET** /v1/organizations/{organizationId}/orders/events                                     | Lists Orders Events                       |
-| *OrdersApi*                | [**getOrdersV1**](docs/Api/OrdersApi.md#getordersv1)                                                                                       | **GET** /v1/organizations/{organizationId}/orders                                            | Lists Orders                              |
-| *OrdersApi*                | [**getReturnByIdV1**](docs/Api/OrdersApi.md#getreturnbyidv1)                                                                               | **GET** /v1/organizations/{organizationId}/returns/{returnId}                                | Get single return details                 |
-| *OrdersApi*                | [**getReturnsByOrderIdV1**](docs/Api/OrdersApi.md#getreturnsbyorderidv1)                                                                   | **GET** /v1/organizations/{organizationId}/orders/{orderId}/returns                          | Get returns for specific order            |
-| *OrdersApi*                | [**getReturnsForOrganizationV1**](docs/Api/OrdersApi.md#getreturnsfororganizationv1)                                                       | **GET** /v1/organizations/{organizationId}/returns                                           | Get all returns for organization          |
-| *OrdersApi*                | [**partialRefundClaimV1**](docs/Api/OrdersApi.md#partialrefundclaimv1)                                                                     | **POST** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/partial-refund | Resolve claim with partial refund         |
-| *OrdersApi*                | [**postOrdersAcceptByIdV1**](docs/Api/OrdersApi.md#postordersacceptbyidv1)                                                                 | **POST** /v1/organizations/{organizationId}/orders/{orderId}/accept                          | Accept Order                              |
-| *OrdersApi*                | [**postOrdersRefundByOrderIdV1**](docs/Api/OrdersApi.md#postordersrefundbyorderidv1)                                                       | **POST** /v1/organizations/{organizationId}/orders/{orderId}/refund                          | Refund Order payment                      |
-| *OrdersApi*                | [**postOrdersRefuseByIdV1**](docs/Api/OrdersApi.md#postordersrefusebyidv1)                                                                 | **POST** /v1/organizations/{organizationId}/orders/{orderId}/refuse                          | Refuse Order                              |
-| *OrdersApi*                | [**refundClaimV1**](docs/Api/OrdersApi.md#refundclaimv1)                                                                                   | **POST** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/refund         | Resolve claim with full refund            |
-| *OrdersApi*                | [**rejectClaimV1**](docs/Api/OrdersApi.md#rejectclaimv1)                                                                                   | **POST** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/reject         | Reject claim                              |
-| *OrdersApi*                | [**rejectReturnV1**](docs/Api/OrdersApi.md#rejectreturnv1)                                                                                 | **POST** /v1/organizations/{organizationId}/returns/{returnId}/reject                        | Reject Return                             |
-| *OrganizationsApi*         | [**getOrganizationsV1**](docs/Api/OrganizationsApi.md#getorganizationsv1)                                                                  | **GET** /v1/organizations                                                                    | Browse Organizations                      |
-| *PlannedNotImplementedApi* | [**patchUpdateOfferPricesBatchV1**](docs/Api/PlannedNotImplementedApi.md#patchupdateofferpricesbatchv1)                                    | **PATCH** /v1/organizations/{organizationId}/offers/prices                                   | Batch Update Offer Price                  |
+Class | Method | HTTP request | Description
+------------ | ------------- | ------------- | -------------
+*CategoriesApi* | [**getCategoriesAttributesByCategoryIdV1**](docs/Api/CategoriesApi.md#getcategoriesattributesbycategoryidv1) | **GET** /v1/categories/{categoryId}/attributes | Get Category Attributes
+*CategoriesApi* | [**getCategoriesByIdV1**](docs/Api/CategoriesApi.md#getcategoriesbyidv1) | **GET** /v1/categories/{categoryId} | Get Category details
+*CategoriesApi* | [**getCategoriesV1**](docs/Api/CategoriesApi.md#getcategoriesv1) | **GET** /v1/categories | Browse Category tree
+*OfferAttachmentsApi* | [**deleteOffersAttachmentsByOfferIdAndAttachmentIdV1**](docs/Api/OfferAttachmentsApi.md#deleteoffersattachmentsbyofferidandattachmentidv1) | **DELETE** /v1/organizations/{organizationId}/offers/{offerId}/attachments/{attachmentId} | Delete Offer Attachment
+*OfferAttachmentsApi* | [**getOffersAttachmentsByOfferIdAndAttachmentIdV1**](docs/Api/OfferAttachmentsApi.md#getoffersattachmentsbyofferidandattachmentidv1) | **GET** /v1/organizations/{organizationId}/offers/{offerId}/attachments/{attachmentId} | Download Offer Attachment
+*OfferAttachmentsApi* | [**getOffersAttachmentsByOfferIdV1**](docs/Api/OfferAttachmentsApi.md#getoffersattachmentsbyofferidv1) | **GET** /v1/organizations/{organizationId}/offers/{offerId}/attachments | Get Offer Attachments
+*OfferAttachmentsApi* | [**postOffersAttachmentsByOfferIdV1**](docs/Api/OfferAttachmentsApi.md#postoffersattachmentsbyofferidv1) | **POST** /v1/organizations/{organizationId}/offers/{offerId}/attachments | Create Attachment for Offer
+*OffersApi* | [**getOffersByIdV1**](docs/Api/OffersApi.md#getoffersbyidv1) | **GET** /v1/organizations/{organizationId}/offers/{offerId} | Get Offer details
+*OffersApi* | [**getOffersCommandsByIdV1**](docs/Api/OffersApi.md#getofferscommandsbyidv1) | **GET** /v1/organizations/{organizationId}/offers/commands/{commandId} | Offers Command Status
+*OffersApi* | [**getOffersDepositTypesV1**](docs/Api/OffersApi.md#getoffersdeposittypesv1) | **GET** /v1/offers/deposit-types | List Deposit Types
+*OffersApi* | [**getOffersEventsV1**](docs/Api/OffersApi.md#getofferseventsv1) | **GET** /v1/organizations/{organizationId}/offers/events | Lists Offers Events
+*OffersApi* | [**getOffersHintV1**](docs/Api/OffersApi.md#getoffershintv1) | **GET** /v1/organizations/{organizationId}/offers/hint | Hint product info, gpsr info and category
+*OffersApi* | [**getOffersV1**](docs/Api/OffersApi.md#getoffersv1) | **GET** /v1/organizations/{organizationId}/offers | Lists Offers
+*OffersApi* | [**patchOffersByIdV1**](docs/Api/OffersApi.md#patchoffersbyidv1) | **PATCH** /v1/organizations/{organizationId}/offers/{offerId} | Partially update Offer
+*OffersApi* | [**patchUpdateOfferStocksBatchV1**](docs/Api/OffersApi.md#patchupdateofferstocksbatchv1) | **PATCH** /v1/organizations/{organizationId}/offers/stocks | Batch Update Offer Stock
+*OffersApi* | [**postBatchOffersV1**](docs/Api/OffersApi.md#postbatchoffersv1) | **POST** /v1/organizations/{organizationId}/offers/batch | Batch Offer creation
+*OffersApi* | [**postOffersCloseByOfferIdV1**](docs/Api/OffersApi.md#postoffersclosebyofferidv1) | **POST** /v1/organizations/{organizationId}/offers/{offerId}/close | Close Offer
+*OffersApi* | [**postOffersReopenByOfferIdV1**](docs/Api/OffersApi.md#postoffersreopenbyofferidv1) | **POST** /v1/organizations/{organizationId}/offers/{offerId}/reopen | Reopen Offer
+*OffersApi* | [**postOffersV1**](docs/Api/OffersApi.md#postoffersv1) | **POST** /v1/organizations/{organizationId}/offers | Create new Offer
+*OrdersApi* | [**acceptReturnV1**](docs/Api/OrdersApi.md#acceptreturnv1) | **POST** /v1/organizations/{organizationId}/returns/{returnId}/accept | Accept Return
+*OrdersApi* | [**getClaimByIdV1**](docs/Api/OrdersApi.md#getclaimbyidv1) | **GET** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId} | Get single claim details
+*OrdersApi* | [**getClaimsForOrganizationV1**](docs/Api/OrdersApi.md#getclaimsfororganizationv1) | **GET** /v1/organizations/{organizationId}/claims | Get list of organization claims
+*OrdersApi* | [**getOrdersByIdV1**](docs/Api/OrdersApi.md#getordersbyidv1) | **GET** /v1/organizations/{organizationId}/orders/{orderId} | Get Order details
+*OrdersApi* | [**getOrdersClaimTypesDictionaryV1**](docs/Api/OrdersApi.md#getordersclaimtypesdictionaryv1) | **GET** /v1/orders/claim-types | Get claim types dictionary
+*OrdersApi* | [**getOrdersCommandsByIdV1**](docs/Api/OrdersApi.md#getorderscommandsbyidv1) | **GET** /v1/organizations/{organizationId}/orders/commands/{commandId} | Orders Command Status
+*OrdersApi* | [**getOrdersDeliveryMethodsV1**](docs/Api/OrdersApi.md#getordersdeliverymethodsv1) | **GET** /v1/orders/delivery-methods | List Delivery Methods
+*OrdersApi* | [**getOrdersDeliveryMethodsV2**](docs/Api/OrdersApi.md#getordersdeliverymethodsv2) | **GET** /v2/orders/delivery-methods | List Delivery Methods
+*OrdersApi* | [**getOrdersEventsV1**](docs/Api/OrdersApi.md#getorderseventsv1) | **GET** /v1/organizations/{organizationId}/orders/events | Lists Orders Events
+*OrdersApi* | [**getOrdersV1**](docs/Api/OrdersApi.md#getordersv1) | **GET** /v1/organizations/{organizationId}/orders | Lists Orders
+*OrdersApi* | [**getReturnByIdV1**](docs/Api/OrdersApi.md#getreturnbyidv1) | **GET** /v1/organizations/{organizationId}/returns/{returnId} | Get single return details
+*OrdersApi* | [**getReturnsByOrderIdV1**](docs/Api/OrdersApi.md#getreturnsbyorderidv1) | **GET** /v1/organizations/{organizationId}/orders/{orderId}/returns | Get returns for specific order
+*OrdersApi* | [**getReturnsForOrganizationV1**](docs/Api/OrdersApi.md#getreturnsfororganizationv1) | **GET** /v1/organizations/{organizationId}/returns | Get all returns for organization
+*OrdersApi* | [**partialRefundClaimV1**](docs/Api/OrdersApi.md#partialrefundclaimv1) | **POST** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/partial-refund | Resolve claim with partial refund
+*OrdersApi* | [**postOrdersAcceptByIdV1**](docs/Api/OrdersApi.md#postordersacceptbyidv1) | **POST** /v1/organizations/{organizationId}/orders/{orderId}/accept | Accept Order
+*OrdersApi* | [**postOrdersRefundByOrderIdV1**](docs/Api/OrdersApi.md#postordersrefundbyorderidv1) | **POST** /v1/organizations/{organizationId}/orders/{orderId}/refund | Refund Order payment
+*OrdersApi* | [**postOrdersRefuseByIdV1**](docs/Api/OrdersApi.md#postordersrefusebyidv1) | **POST** /v1/organizations/{organizationId}/orders/{orderId}/refuse | Refuse Order
+*OrdersApi* | [**refundClaimV1**](docs/Api/OrdersApi.md#refundclaimv1) | **POST** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/refund | Resolve claim with full refund
+*OrdersApi* | [**rejectClaimV1**](docs/Api/OrdersApi.md#rejectclaimv1) | **POST** /v1/organizations/{organizationId}/orders/{orderId}/claims/{claimId}/reject | Reject claim
+*OrdersApi* | [**rejectReturnV1**](docs/Api/OrdersApi.md#rejectreturnv1) | **POST** /v1/organizations/{organizationId}/returns/{returnId}/reject | Reject Return
+*OrganizationsApi* | [**getOrganizationsV1**](docs/Api/OrganizationsApi.md#getorganizationsv1) | **GET** /v1/organizations | Browse Organizations
+*PlannedNotImplementedApi* | [**patchUpdateOfferPricesBatchV1**](docs/Api/PlannedNotImplementedApi.md#patchupdateofferpricesbatchv1) | **PATCH** /v1/organizations/{organizationId}/offers/prices | Batch Update Offer Price
 
 ## Models
 
@@ -211,6 +211,7 @@ All URIs are relative to *https://stage-api.inpost-group.com/inpsa*
 - [GpsrInfo](docs/Model/GpsrInfo.md)
 - [Hint](docs/Model/Hint.md)
 - [Hints](docs/Model/Hints.md)
+- [Image](docs/Model/Image.md)
 - [InvoiceDetails](docs/Model/InvoiceDetails.md)
 - [LineItem](docs/Model/LineItem.md)
 - [Manual](docs/Model/Manual.md)
@@ -302,6 +303,6 @@ apiportal@inpost.pl
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.4.0`
+- API version: `1.4.1`
     - Generator version: `7.20.0`
 - Build package: `org.openapitools.codegen.languages.PhpNextgenClientCodegen`

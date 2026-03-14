@@ -58,6 +58,7 @@ docs/Model/Features.md
 docs/Model/GpsrInfo.md
 docs/Model/Hint.md
 docs/Model/Hints.md
+docs/Model/Image.md
 docs/Model/InvoiceDetails.md
 docs/Model/LineItem.md
 docs/Model/Manual.md
@@ -184,6 +185,7 @@ src/InpostBuyModel/Features.php
 src/InpostBuyModel/GpsrInfo.php
 src/InpostBuyModel/Hint.php
 src/InpostBuyModel/Hints.php
+src/InpostBuyModel/Image.php
 src/InpostBuyModel/InvoiceDetails.php
 src/InpostBuyModel/LineItem.php
 src/InpostBuyModel/Manual.php
@@ -306,6 +308,7 @@ tests/Model/FeaturesTest.php
 tests/Model/GpsrInfoTest.php
 tests/Model/HintTest.php
 tests/Model/HintsTest.php
+tests/Model/ImageTest.php
 tests/Model/InvoiceDetailsTest.php
 tests/Model/LineItemTest.php
 tests/Model/ManualTest.php
