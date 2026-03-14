@@ -81,7 +81,7 @@ class RefundResponse implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'refund_amount' => false,
 		'status' => false,
 		'description' => false

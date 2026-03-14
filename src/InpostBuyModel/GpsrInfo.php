@@ -88,7 +88,7 @@ class GpsrInfo implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'manuals' => false,
 		'manufacturer' => false,
 		'does_not_require_gpsr_info' => false,

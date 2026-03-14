@@ -77,7 +77,7 @@ class ClaimOrderDetails implements ModelInterface, ArrayAccess, \JsonSerializabl
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'order_id' => false
     ];
 

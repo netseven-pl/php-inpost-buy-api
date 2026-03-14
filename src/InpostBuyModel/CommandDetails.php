@@ -80,7 +80,7 @@ class CommandDetails implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'command_id' => false,
 		'status' => false
     ];

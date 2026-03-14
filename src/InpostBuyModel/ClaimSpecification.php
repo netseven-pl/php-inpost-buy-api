@@ -86,7 +86,7 @@ class ClaimSpecification implements ModelInterface, ArrayAccess, \JsonSerializab
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'claim_type' => false,
 		'issue_description' => false,
 		'requested_resolution' => false,

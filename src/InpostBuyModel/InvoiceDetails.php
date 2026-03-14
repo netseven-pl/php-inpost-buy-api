@@ -92,7 +92,7 @@ class InvoiceDetails implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'email' => false,
 		'legal_form' => false,
 		'company_name' => false,

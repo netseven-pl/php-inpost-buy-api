@@ -98,7 +98,7 @@ class ProductInfoProposal implements ModelInterface, ArrayAccess, \JsonSerializa
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'name' => false,
 		'description' => false,
 		'brand' => false,

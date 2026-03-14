@@ -82,7 +82,7 @@ class OfferCommandDetails implements ModelInterface, ArrayAccess, \JsonSerializa
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'command_id' => false,
 		'offer_id' => false,
 		'status' => false

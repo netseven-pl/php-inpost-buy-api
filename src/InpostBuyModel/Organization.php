@@ -89,7 +89,7 @@ class Organization implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'parent' => false,
 		'name' => false,

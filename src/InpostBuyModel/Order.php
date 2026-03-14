@@ -100,7 +100,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'organization_id' => false,
 		'created_at' => false,

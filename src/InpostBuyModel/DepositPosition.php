@@ -80,7 +80,7 @@ class DepositPosition implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'quantity' => false,
 		'deposit_type' => false
     ];

@@ -84,7 +84,7 @@ class OrderEvent implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'order' => false,
 		'order_event_type' => false,

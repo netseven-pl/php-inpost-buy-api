@@ -82,7 +82,7 @@ class Image implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'file_name' => false,
 		'file_url' => false,
 		'priority' => false

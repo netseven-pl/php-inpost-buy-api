@@ -93,7 +93,7 @@ class Delivery implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'delivery_type' => false,
 		'parcels' => false,
 		'name' => false,

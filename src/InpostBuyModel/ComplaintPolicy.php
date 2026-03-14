@@ -78,7 +78,7 @@ class ComplaintPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'description' => false
     ];
 

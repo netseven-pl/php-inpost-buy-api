@@ -84,7 +84,7 @@ class AttributeDictionaryOption implements ModelInterface, ArrayAccess, \JsonSer
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'lang' => false,
 		'value' => false,

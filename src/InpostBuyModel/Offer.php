@@ -104,7 +104,7 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'status' => false,
 		'external_id' => false,

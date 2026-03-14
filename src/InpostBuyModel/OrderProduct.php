@@ -83,7 +83,7 @@ class OrderProduct implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'product_id' => false,
 		'name' => false,
 		'ean' => false,

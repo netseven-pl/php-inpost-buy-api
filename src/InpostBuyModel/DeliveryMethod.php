@@ -79,7 +79,7 @@ class DeliveryMethod implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'code' => false,
 		'name' => false
     ];

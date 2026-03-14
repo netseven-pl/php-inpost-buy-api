@@ -79,7 +79,7 @@ class PostSale implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'return_policy' => false,
 		'complaint_policy' => false
     ];

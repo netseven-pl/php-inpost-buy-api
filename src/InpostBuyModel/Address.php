@@ -90,7 +90,7 @@ class Address implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'street' => false,
 		'city' => false,
 		'post_code' => false,

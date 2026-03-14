@@ -82,7 +82,7 @@ class AttributeDictionary implements ModelInterface, ArrayAccess, \JsonSerializa
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'name' => false,
 		'options' => false

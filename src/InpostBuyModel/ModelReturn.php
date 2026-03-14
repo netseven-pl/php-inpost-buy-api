@@ -98,7 +98,7 @@ class ModelReturn implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'order_id' => false,
 		'client' => false,

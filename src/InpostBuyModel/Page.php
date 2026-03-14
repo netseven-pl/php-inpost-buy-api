@@ -82,7 +82,7 @@ class Page implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'limit' => false,
 		'offset' => false,
 		'total' => false

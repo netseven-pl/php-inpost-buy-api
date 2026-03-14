@@ -96,7 +96,7 @@ class ClaimResponse implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'claim_id' => false,
 		'created_at' => false,
 		'claimant' => false,

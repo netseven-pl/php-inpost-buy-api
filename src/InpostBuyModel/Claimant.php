@@ -86,7 +86,7 @@ class Claimant implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'email' => false,
 		'first_name' => false,
 		'last_name' => false,

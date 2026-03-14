@@ -78,7 +78,7 @@ class ShippingTime implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'days_to_ship' => false
     ];
 

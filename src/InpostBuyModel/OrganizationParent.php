@@ -81,7 +81,7 @@ class OrganizationParent implements ModelInterface, ArrayAccess, \JsonSerializab
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'name' => false,
 		'status' => false

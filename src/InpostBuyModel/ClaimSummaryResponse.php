@@ -92,7 +92,7 @@ class ClaimSummaryResponse implements ModelInterface, ArrayAccess, \JsonSerializ
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'claim_id' => false,
 		'created_at' => false,
 		'expires_at' => false,

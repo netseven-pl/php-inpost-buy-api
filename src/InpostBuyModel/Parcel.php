@@ -81,7 +81,7 @@ class Parcel implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'tracking_number' => false,
 		'created_at' => false,
 		'status' => false

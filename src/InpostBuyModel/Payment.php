@@ -81,7 +81,7 @@ class Payment implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'payment_id' => false,
 		'payment_type' => false,
 		'payment_date' => false

@@ -80,7 +80,7 @@ class Stock implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'quantity' => false,
 		'unit' => false
     ];

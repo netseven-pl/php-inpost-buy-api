@@ -84,7 +84,7 @@ class Client implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'first_name' => false,
 		'last_name' => false,
 		'email' => false,

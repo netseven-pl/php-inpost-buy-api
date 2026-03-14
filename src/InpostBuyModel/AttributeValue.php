@@ -82,7 +82,7 @@ class AttributeValue implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'lang' => false,
 		'values' => false

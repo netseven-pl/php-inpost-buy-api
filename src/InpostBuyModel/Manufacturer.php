@@ -87,7 +87,7 @@ class Manufacturer implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'name' => false,
 		'email' => false,
 		'phone' => false,

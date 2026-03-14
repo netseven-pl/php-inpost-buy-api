@@ -78,7 +78,7 @@ class RejectionReason implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'reason_message' => false
     ];
 

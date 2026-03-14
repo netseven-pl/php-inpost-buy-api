@@ -80,7 +80,7 @@ class DepositLabel implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'name' => false,
 		'deposit_type' => false
     ];

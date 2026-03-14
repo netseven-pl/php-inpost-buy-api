@@ -80,7 +80,7 @@ class CategoryRelationTuple implements ModelInterface, ArrayAccess, \JsonSeriali
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'relation' => false
     ];

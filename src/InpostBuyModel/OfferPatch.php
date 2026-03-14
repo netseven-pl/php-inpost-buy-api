@@ -94,7 +94,7 @@ class OfferPatch implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'external_id' => false,
 		'product' => false,
 		'stock' => false,

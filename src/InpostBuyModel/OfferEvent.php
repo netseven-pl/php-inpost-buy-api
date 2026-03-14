@@ -84,7 +84,7 @@ class OfferEvent implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'id' => false,
 		'offer' => false,
 		'offer_event_type' => false,

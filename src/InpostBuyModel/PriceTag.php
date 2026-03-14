@@ -82,7 +82,7 @@ class PriceTag implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'gross_price' => false,
 		'deposits' => false,
 		'tax_rate_info' => false

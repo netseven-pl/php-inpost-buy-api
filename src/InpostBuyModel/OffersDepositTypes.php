@@ -78,7 +78,7 @@ class OffersDepositTypes implements ModelInterface, ArrayAccess, \JsonSerializab
       *
       * @var boolean[]
       */
-    protected static array $openAPINullables = [
+    protected static $openAPINullables = [
         'data' => false
     ];
 
