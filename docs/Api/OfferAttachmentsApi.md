@@ -238,9 +238,9 @@ $apiInstance = new NetSeven\Api\OfferAttachmentsApi(
 );
 $organization_id = 0cd818aa-bd74-4094-bc91-14c520cfed62; // string | Organization (shop/brand, org level 2) identifier, which defines context on platform.
 $offer_id = 4dc669aa-6de6-46ab-8d72-c3fe2a0f0710; // string | Identifier of Offer object.
-$attachment_type = new \NetSeven\InpostBuyModel\\NetSeven\InpostBuyModel\AttachmentType(); // \NetSeven\InpostBuyModel\AttachmentType | Attachment Type as query param.
+$attachment_type = new \NetSeven\InpostBuyModel\AttachmentType(); // AttachmentType | Attachment Type as query param.
 $accept_language = en; // string | A two-letter code of the user's preferred language compliant with ISO 639.
-$file = '/path/to/file.txt'; // \SplFileObject | File payload.
+$file = "/path/to/file.txt"; // \SplFileObject | File payload.
 
 try {
     $result = $apiInstance->postOffersAttachmentsByOfferIdV1($organization_id, $offer_id, $attachment_type, $accept_language, $file);
@@ -256,7 +256,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **organization_id** | **string**| Organization (shop/brand, org level 2) identifier, which defines context on platform. | |
 | **offer_id** | **string**| Identifier of Offer object. | |
-| **attachment_type** | [**\NetSeven\InpostBuyModel\AttachmentType**](../Model/.md)| Attachment Type as query param. | |
+| **attachment_type** | [**AttachmentType**](../Model/.md)| Attachment Type as query param. | |
 | **accept_language** | **string**| A two-letter code of the user&#39;s preferred language compliant with ISO 639. | [optional] |
 | **file** | **\SplFileObject****\SplFileObject**| File payload. | [optional] |
 
